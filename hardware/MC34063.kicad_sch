@@ -1118,7 +1118,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "NosHub:PWR_GND"
+		(symbol "power:GNDPWR"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1133,7 +1133,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1143,8 +1143,8 @@
 					)
 				)
 			)
-			(property "Value" "PWR_GND"
-				(at 0 -3.81 0)
+			(property "Value" "GNDPWR"
+				(at 0 -3.302 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1154,7 +1154,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 0 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1165,6 +1165,17 @@
 				)
 			)
 			(property "Datasheet" ""
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1175,7 +1186,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"PWR_GND\" , ground"
+			(property "ki_keywords" "global ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1186,21 +1197,34 @@
 					)
 				)
 			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "PWR_GND_0_1"
+			(symbol "GNDPWR_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						(xy -1.016 -1.27) (xy -1.27 -2.032) (xy -1.27 -2.032)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 -1.27) (xy -0.762 -2.032) (xy -0.762 -2.032)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 0)
 					)
 					(stroke
 						(width 0)
@@ -1210,8 +1234,56 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy -0.254 -2.032) (xy -0.254 -2.032)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -1.27) (xy 0.254 -2.032) (xy 0.254 -2.032)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -1.27) (xy -1.016 -1.27) (xy -1.016 -1.27)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -1.27) (xy 0.762 -2.032) (xy 0.762 -2.032) (xy 0.762 -2.032)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "PWR_GND_1_1"
+			(symbol "GNDPWR_1_1"
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
@@ -2012,7 +2084,7 @@
 	)
 	(text "I_LED = 1.25V / R23 = 32.0mA (39R) or 26.6mA (47R)  |  OVP: D5 (20V Zener) clamps open-LED to ~21.25V\nEnable logic: BL_PWM = LOW (boot) -> Q1 OFF -> R19+D3 pulls Vfb > 1.25V (STOPPED); BL_PWM = HIGH -> Q1 ON -> RUN."
 		(exclude_from_sim no)
-		(at 38.1 137.16 0)
+		(at 28.956 189.738 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3068,7 +3140,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 156.21 96.52 0)
 		(unit 1)
 		(body_style 1)
@@ -3089,7 +3161,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 156.21 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3323,7 +3395,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 80.01 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -3344,7 +3416,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 80.01 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3400,7 +3472,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 204.47 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -3421,7 +3493,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 204.47 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3554,7 +3626,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 217.17 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -3575,7 +3647,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 217.17 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3872,7 +3944,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 215.9 118.11 0)
 		(unit 1)
 		(body_style 1)
@@ -3893,7 +3965,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 215.9 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4416,7 +4488,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 67.31 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -4437,7 +4509,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 67.31 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5375,7 +5447,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:PWR_GND")
+		(lib_id "power:GNDPWR")
 		(at 119.38 96.52 0)
 		(unit 1)
 		(body_style 1)
@@ -5396,7 +5468,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_GND"
+		(property "Value" "GNDPWR"
 			(at 119.38 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
