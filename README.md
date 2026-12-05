@@ -1,6 +1,6 @@
 # NosHub
 
-Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1`**, a 4-inch IPS touch display **`ER-TFT040-3`** (`480×480` RGB565 + `GT911` capacitive touch), and an **`AW9523BTQR`** I²C GPIO/LED expander.
+Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1`**, a 4-inch IPS touch display **`ER-TFT040-3`** (`480×480` RGB565 + `GT911` capacitive touch), and a **`PCF8574T`** 8-bit I²C GPIO expander.
 
 KiCad 10 Hierarchical Schematics:
 - **Root sheet:** [`hardware/NosHub.kicad_sch`](hardware/NosHub.kicad_sch) (includes `AP7361-33ER-13` `+5V → +3V3` 1A LDO)
@@ -17,7 +17,7 @@ KiCad 10 Hierarchical Schematics:
 | `U1` | Root | `ESP32-S3-WROOM-1` *(`N16R8` rec.)* | `PCM_Espressif:ESP32-S3-WROOM-1` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
 | `U2` | Root | `VEML7700` | `VEML7700:VEML7700-TOP` | Digital ambient light sensor (`0x10`), mounted lens-up |
 | `U3` | Root | `LM75A` | `SOIC-8_3.9x4.9mm_P1.27mm` | Onboard I²C digital temperature sensor (`0x48`, `A0=A1=A2=GND`) |
-| `U4` | Root | `AW9523BTQR` | `QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm` | 16-channel I²C GPIO expander & 256-step constant-current LED driver (`0x58`) |
+| `U4` | Root | `PCF8574T` | `SOIC-16W_7.5x10.3mm_P1.27mm` | 8-bit I²C GPIO expander (`0x20`, `A0=A1=A2=GND`) |
 | `U5` | Root | `AP7361-33ER-13` | `SOT-223-3_TabPin2` (`SOT-223R`) | `3.3 V`, `1 A` low-dropout linear regulator (`+5V → +3V3`, MLCC-stable) |
 | `U6` | `MC34063` | `MC34063AD` | `SOIC-8_3.9x4.9mm_P1.27mm` | Constant-current boost driver (`~32 mA` @ `~16 V`, `CC_OUT+` / `CC_OUT-`) |
 | `Q1` | `MC34063` | `BSS138` | `SOT-23` | N-MOSFET enable/shutdown switch controlled by `BL_PWM` |
@@ -62,7 +62,7 @@ KiCad 10 Hierarchical Schematics:
 | `C5` | Root | `100 nF` | `0603` | `U2` (`VEML7700`) `+3V3` supply decoupling |
 | `C6` | Root | `100 nF` | `0603` | `U3` (`LM75A`) `+3V3` supply decoupling |
 | `C7`, `C8` | Root | `100 nF` (×2) | `0603` | `+3V3` HF decoupling on external I²C connectors `J3`, `J4` (`I2C_EXT`) |
-| `C9` | Root | `100 nF` | `0603` | `U4` (`AW9523BTQR` `VCC`) `+3V3` decoupling |
+| `C9` | Root | `100 nF` | `0603` | `U4` (`PCF8574T` `VDD`) `+3V3` decoupling |
 | `C10`, `C11` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `J6` (`DATA2` / `HLK-LD2410B` radar) `+5V` bulk & HF decoupling |
 | `C12` | Root | `100 nF` | `0603` | `+3V3` HF decoupling on `J5` (`DATA1` / `I2S_MIC`) |
 | `C13` | Root | `100 nF` | `0603` | Hardware debounce & RF filter for external button `J7` (`BTN_BOOT`) |
@@ -84,11 +84,11 @@ KiCad 10 Hierarchical Schematics:
 | **`J2`** | `PWR_5V (PH2.0)` | **JST PH 2.0mm 2-pin SMD Horizontal** (`S2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q2 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
 | **`J3`, `J4`** | `I2C_EXT (SH1.0)` | **JST SH 1.0mm 4-pin SMD Horizontal** (`SM04B-SRSS-TB`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports *(Qwiic / STEMMA QT pin-compatible)*: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
 | **`J5`** | `DATA1` *(I2S_MIC)* | 5-pin header *(footprint TBD)* | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
-| **`J6`** | `DATA2` *(HLK-LD2410B)* | 5-pin header *(footprint TBD)* | `1: AW_P1_5` (`AW9523B P1_5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `AW9523B` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
+| **`J6`** | `DATA2` *(HLK-LD2410B)* | 5-pin header *(footprint TBD)* | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GNDPWR`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
 | **`J7`** | `BTN_BOOT` | 2-pin header *(footprint TBD)* | `1: BOOT_IO0` *(via `R8 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
 | **`J8`** | `DATA3` *(SH1.0)* | **JST SH 1.0mm 3-pin SMD Horizontal** (`SM03B-SRSS-TB`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO46` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
 | **`J9`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Standard ER-TFT040-3 40-pin FPC | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
-| **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` + `AW9523B` |
+| **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` |
 | **`JP2`** | `BOOT` | `SolderJumper-2` (`Open`) | `1: GND`, `2: BOOT_IO0` (`IO0`) | Tweezer service pads — forces `USB Download Boot` mode at power-up |
 | **`JP3`** | `5V_LDO_ISO` | `SolderJumper-2` (`Open`) | `1: +5V`, `2: U5 VIN` | Isolates `AP7361` LDO input from `+5V` bus for standalone bring-up |
 | **`JP4`** | `3V3_ISO` | `SolderJumper-2` (`Open`) | `1: U5 VOUT`, `2: +3V3` | Isolates `AP7361` `+3V3` output from main board until verified |
@@ -133,8 +133,8 @@ KiCad 10 Hierarchical Schematics:
 | `IO12` | `DB7` | RGB565 **`G1`** (`J9` pin 23) | `data_gpio_nums[6]` |
 | `IO13` | `DB6` | RGB565 **`G0`** (Green LSB, `J9` pin 22) | `data_gpio_nums[5]` |
 | `IO14` | `DB5` | RGB565 **`B4`** (Blue MSB, `J9` pin 21) | `data_gpio_nums[4]` |
-| `IO15` | `I2C_SCL` | System `I2C` SCL (`2.2k` pull-up `R5`) | `VEML7700`, `LM75A`, `AW9523B`, `GT911`, `J3`, `J4` |
-| `IO16` | `I2C_SDA` | System `I2C` SDA (`2.2k` pull-up `R4`) | `VEML7700`, `LM75A`, `AW9523B`, `GT911`, `J3`, `J4` |
+| `IO15` | `I2C_SCL` | System `I2C` SCL (`2.2k` pull-up `R5`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J3`, `J4` |
+| `IO16` | `I2C_SDA` | System `I2C` SDA (`2.2k` pull-up `R4`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J3`, `J4` |
 | `IO17` | `DB14` | RGB565 **`R1`** (`J9` pin 30) | `data_gpio_nums[12]` |
 | `IO18` | `DB13` | RGB565 **`R0`** (Red LSB, `J9` pin 29) | `data_gpio_nums[11]` |
 | `IO19` | `USB_D-` | `J1` USB-C `D-` | Native USB Serial/JTAG |
@@ -157,32 +157,31 @@ KiCad 10 Hierarchical Schematics:
 
 ---
 
-### 3.2. I²C Bus Devices (`SDA = IO16`, `SCL = IO15`, `400 kHz`)
+### 3.2. I²C Bus Devices (`SDA = IO16`, `SCL = IO15`, `100 kHz`)
 
 | 7-bit Address | Device | Function |
 | :---: | :--- | :--- |
 | **`0x10`** | `VEML7700` (`U2`) | Ambient light sensor for automatic backlight control |
+| **`0x20`** | `PCF8574T` (`U4`) | 8-bit I²C GPIO expander (`A0 = A1 = A2 = GND`, `~INT` NC) |
 | **`0x48`** | `LM75A` (`U3`) | Onboard PCB temperature sensor (`A0 = A1 = A2 = GND`, `O.S.` NC) |
-| **`0x58`** | `AW9523BTQR` (`U4`) | GPIO & LED expander (`AD0 = GND`, `AD1 = GND`, `~RSTN` tied to `ESP_EN`) |
-| **`0x5D`** *(or `0x14`)* | `GT911` (`J9`) | Capacitive touch controller on `ER-TFT040-3` (`INT = IO4`, `RST = AW9523B P1_4`) |
+| **`0x5D`** *(or `0x14`)* | `GT911` (`J9`) | Capacitive touch controller on `ER-TFT040-3` (`INT = IO4`, `RST = PCF8574T P4`) |
 | *External* | `J3`, `J4` (`I2C_EXT`) | External sensors (`SHT31 = 0x44`) & future UPS board (`BQ76952 = 0x08`, `SC8886 = 0x6B`, `SC8815 = 0x74`) |
 
 ---
 
-### 3.3. `AW9523BTQR` (`U4`, Address `0x58`) Channel Allocation
+### 3.3. `PCF8574T` (`U4`, Address `0x20`) Channel Allocation
 
-> **Initialization note:** With `AD0=0, AD1=0`, all ports power up in a safe non-high state, and Port `P0` defaults to **Open-Drain** mode. To drive `P0_0..P0_7` as `3.3 V` Push-Pull outputs, set bit 4 (`GPOMD = 1`) in register `GCR` (`0x11`, e.g., write `0x10`). Port `P1` is always Push-Pull in output mode.
+> **Initialization note:** `PCF8574T` has quasi-bidirectional I/O pins (all default `HIGH` at power-up). Write `1` to a bit to use it as an input (e.g., reading `EXP_P5` / `LD2410B OUT`), or `0`/`1` to drive outputs.
 
-| `AW9523B` Port | QFN-24 Pin | Net Name | Firmware Direction | Function |
+| `PCF8574T` Port | SOIC-16W Pin | Net Name | Firmware Direction | Function |
 | :---: | :---: | :--- | :---: | :--- |
-| **`P1_0`** | `1` | `LCD_SPI_CS` | Output | `ST7701S` init Chip Select (3-wire 9-bit SPI bit-bang at startup) |
-| **`P1_1`** | `2` | `LCD_SPI_SCK` | Output | `ST7701S` init Serial Clock |
-| **`P1_2`** | `3` | `LCD_SPI_SDA` | Output | `ST7701S` init Serial Data (MOSI) |
-| **`P1_3`** | `4` | `LCD_RST` | Output | `ST7701S` hardware reset (active `LOW`) |
-| **`P1_4`** | `14` | `TP_RST` | Output | `GT911` touch hardware reset (active `LOW`) |
-| **`P1_5`** | `15` | `AW_P1_5` | Input / Output | `J6 (DATA2)` pin 1 (e.g., `HLK-LD2410B` `OUT` or general-purpose I/O) |
-| `P1_6..P1_7` | `16..17` | *NC* | — | 2 spare channels |
-| `P0_0..P0_7` | `5..8, 10..13` | *NC* | — | 8 spare channels |
+| **`P0`** | `4` | `LCD_SPI_CS` | Output | `ST7701S` init Chip Select (3-wire 9-bit SPI bit-bang at startup) |
+| **`P1`** | `5` | `LCD_SPI_SCK` | Output | `ST7701S` init Serial Clock |
+| **`P2`** | `6` | `LCD_SPI_SDA` | Output | `ST7701S` init Serial Data (MOSI) |
+| **`P3`** | `7` | `LCD_RST` | Output | `ST7701S` hardware reset (active `LOW`) |
+| **`P4`** | `9` | `TP_RST` | Output | `GT911` touch hardware reset (active `LOW`) |
+| **`P5`** | `10` | `EXP_P5` | Input / Output | `J6 (DATA2)` pin 1 (e.g., `HLK-LD2410B` `OUT` or general-purpose I/O) |
+| `P6..P7` | `11..12` | *NC* | — | 2 spare channels |
 
 ---
 
@@ -196,8 +195,8 @@ KiCad 10 Hierarchical Schematics:
 #define PIN_I2C_SDA         16
 
 #define I2C_ADDR_VEML7700   0x10
+#define I2C_ADDR_PCF8574    0x20   // A0 = A1 = A2 = GND
 #define I2C_ADDR_LM75A      0x48   // A0 = A1 = A2 = GND
-#define I2C_ADDR_AW9523     0x58
 #define I2C_ADDR_GT911      0x5D   // or 0x14 depending on PIN_TP_INT state during TP_RST release
 
 // --- Touch Interrupt & Backlight Enable ---
@@ -246,11 +245,11 @@ KiCad 10 Hierarchical Schematics:
 #define PIN_LCD_R3          6
 #define PIN_LCD_R4          5
 
-// --- AW9523B Port Pins (0..7 = P0_0..P0_7, 8..15 = P1_0..P1_7) ---
-#define AW_PIN_LCD_CS       8      // P1_0
-#define AW_PIN_LCD_SCK      9      // P1_1
-#define AW_PIN_LCD_SDA      10     // P1_2
-#define AW_PIN_LCD_RST      11     // P1_3
-#define AW_PIN_TP_RST       12     // P1_4
-#define AW_PIN_DATA2_IO     13     // P1_5 (J6 DATA2 pin 1, e.g. HLK-LD2410B OUT)
+// --- PCF8574T Port Pins (0..7 = P0..P7) ---
+#define PCF_PIN_LCD_CS      0      // P0
+#define PCF_PIN_LCD_SCK     1      // P1
+#define PCF_PIN_LCD_SDA     2      // P2
+#define PCF_PIN_LCD_RST     3      // P3
+#define PCF_PIN_TP_RST      4      // P4
+#define PCF_PIN_DATA2_IO    5      // P5 (J6 DATA2 pin 1, e.g. HLK-LD2410B OUT)
 ```

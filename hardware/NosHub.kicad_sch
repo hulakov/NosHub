@@ -9,7 +9,7 @@
 		(date "2026-11-29")
 		(rev "1.3")
 		(company "Nos")
-		(comment 1 "ESP32-S3 + AW9523B + ER-TFT040-3 + AP7361 3V3 + MC34063 BL + SH1.0")
+		(comment 1 "ESP32-S3 + PCF8574T + ER-TFT040-3 + AP7361 3V3 + MC34063 BL + SH1.0")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -4439,55 +4439,35 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Interface_Expansion:AW9523B"
+		(symbol "Interface_Expansion:PCF8574T"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -5.08 26.67 0)
+				(at -7.112 14.732 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "AW9523B"
-				(at 6.35 26.67 0)
+			(property "Value" "PCF8574T"
+				(at 3.302 14.732 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
-				(at 34.29 -26.67 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/4886/AW9523+English+Datasheet.pdf"
-				(at 44.45 -29.21 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "16 multi-function led driver and gpio controller with i2c interface"
+			(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4498,7 +4478,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Port-Expander"
+			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4509,7 +4489,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "QFN*1EP*4x4mm*P0.5mm*EP2.7x2.7mm*"
+			(property "Description" "8-bit I/O Expander, I2C interface, interrupt output, fixed address bits 0b0100xxx, SOIC-16"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4520,10 +4500,32 @@
 					)
 				)
 			)
-			(symbol "AW9523B_1_1"
+			(property "ki_keywords" "NXP Port-Expander"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*SOIC*7.5x10.3mm?P1.27mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PCF8574T_0_1"
 				(rectangle
-					(start -7.62 22.86)
-					(end 7.62 -22.86)
+					(start -7.62 12.7)
+					(end 7.62 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4532,10 +4534,12 @@
 						(type background)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 -2.54 180)
+			)
+			(symbol "PCF8574T_1_1"
+				(pin input line
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "P1_0"
+					(name "A0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4550,10 +4554,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 -5.08 180)
+				(pin input line
+					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "P1_1"
+					(name "A1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4568,10 +4572,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 -7.62 180)
+				(pin input line
+					(at -10.16 -7.62 0)
 					(length 2.54)
-					(name "P1_2"
+					(name "A2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4587,9 +4591,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 -10.16 180)
+					(at 10.16 10.16 180)
 					(length 2.54)
-					(name "P1_3"
+					(name "P0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4605,9 +4609,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 20.32 180)
+					(at 10.16 7.62 180)
 					(length 2.54)
-					(name "P0_0"
+					(name "P1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4623,9 +4627,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 17.78 180)
+					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "P0_1"
+					(name "P2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4641,9 +4645,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 15.24 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "P0_2"
+					(name "P3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4658,10 +4662,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 12.7 180)
+				(pin power_in line
+					(at 0 -12.7 90)
 					(length 2.54)
-					(name "P0_3"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4676,10 +4680,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 10.16 0 180)
 					(length 2.54)
-					(name "GND"
+					(name "P4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4695,9 +4699,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 10.16 180)
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "P0_4"
+					(name "P5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4713,9 +4717,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 7.62 180)
+					(at 10.16 -5.08 180)
 					(length 2.54)
-					(name "P0_5"
+					(name "P6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4731,9 +4735,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 5.08 180)
+					(at 10.16 -7.62 180)
 					(length 2.54)
-					(name "P0_6"
+					(name "P7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4748,10 +4752,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 2.54 180)
+				(pin open_collector line
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "P0_7"
+					(name "~{INT}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4766,10 +4770,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 -12.7 180)
+				(pin input line
+					(at -10.16 10.16 0)
 					(length 2.54)
-					(name "P1_4"
+					(name "SCL"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4785,9 +4789,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 10.16 -15.24 180)
+					(at -10.16 7.62 0)
 					(length 2.54)
-					(name "P1_5"
+					(name "SDA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4802,10 +4806,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 10.16 -17.78 180)
+				(pin power_in line
+					(at 0 15.24 270)
 					(length 2.54)
-					(name "P1_6"
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4813,169 +4817,6 @@
 						)
 					)
 					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 10.16 -20.32 180)
-					(length 2.54)
-					(name "P1_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -10.16 0)
-					(length 2.54)
-					(name "AD0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 12.7 0)
-					(length 2.54)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -10.16 10.16 0)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 25.4 270)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "~{INT}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "~{RST}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -15.24 0)
-					(length 2.54)
-					(name "AD1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -25.4 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "25"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7634,7 +7475,7 @@
 		)
 		(uuid "3dedf9ca-f437-4e58-aa43-6f390184878e")
 	)
-	(text "I2C BUS ADDRESSES (SDA = IO16, SCL = IO15, 400 kHz)"
+	(text "I2C BUS ADDRESSES (SDA = IO16, SCL = IO15, 100 kHz)"
 		(exclude_from_sim no)
 		(at 300.736 225.044 0)
 		(effects
@@ -7669,7 +7510,7 @@
 		)
 		(uuid "76ea69c6-7155-4d20-b9b1-93a8985b254d")
 	)
-	(text "Onboard devices (7-bit address):\n  0x10  -  VEML7700 (U2)      Ambient light sensor\n  0x48  -  LM75A (U3)         Board temperature sensor (A0=A1=A2=GND)\n  0x58  -  AW9523BTQR (U4)    16-ch I/O & LED expander (AD0=AD1=GND)\n  0x5D  -  GT911 (J9)         Capacitive touch controller (or 0x14)\n\nExternal I2C bus - J3, J4 (I2C_EXT, JST SH1.0 Qwiic/STEMMA QT)"
+	(text "Onboard devices (7-bit address):\n  0x10  -  VEML7700 (U2)      Ambient light sensor\n  0x20  -  PCF8574T (U4)      8-bit I/O expander (A0=A1=A2=GND)\n  0x48  -  LM75A (U3)         Board temperature sensor (A0=A1=A2=GND)\n  0x5D  -  GT911 (J9)         Capacitive touch controller (or 0x14)\n\nExternal I2C bus - J3, J4 (I2C_EXT, JST SH1.0 Qwiic/STEMMA QT)"
 		(exclude_from_sim no)
 		(at 300.736 232.664 0)
 		(effects
@@ -7717,7 +7558,7 @@
 		)
 		(uuid "ac18b21d-0547-4683-baea-d117e6f8516d")
 	)
-	(text "ADDR=0x58"
+	(text "ADDR=0x20"
 		(exclude_from_sim no)
 		(at 308.864 20.828 0)
 		(effects
@@ -12430,7 +12271,7 @@
 			)
 		)
 	)
-	(global_label "AW_P1_5"
+	(global_label "EXP_P5"
 		(shape bidirectional)
 		(at 289.56 187.96 180)
 		(fields_autoplaced yes)
@@ -12979,7 +12820,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 255.27 105.41 0)
+		(at 255.27 100.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12989,7 +12830,7 @@
 		(dnp no)
 		(uuid "108225c3-74ef-4d03-89cf-1523472a9f81")
 		(property "Reference" "#PWR032"
-			(at 255.27 105.41 0)
+			(at 255.27 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13000,7 +12841,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 255.27 109.22 0)
+			(at 255.27 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13505,7 +13346,7 @@
 				)
 			)
 		)
-		(property "Description" "Onboard service pads: short with tweezers to reset ESP32 + AW9523B"
+		(property "Description" "Onboard service pads: short with tweezers to reset ESP32 + PCF8574T"
 			(at 48.26 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -17206,7 +17047,7 @@
 				)
 			)
 		)
-		(property "Description" "External button pull-up (AW9523B P0_0)"
+		(property "Description" "External button pull-up (PCF8574T P0_0)"
 			(at 336.55 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -19716,7 +19557,7 @@
 				)
 			)
 		)
-		(property "Description" "U3 AW9523B VCC decoupling"
+		(property "Description" "U3 PCF8574T VCC decoupling"
 			(at 255.27 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -19979,152 +19820,52 @@
 		)
 	)
 	(symbol
-		(lib_id "Interface_Expansion:AW9523B")
+		(lib_id "Interface_Expansion:PCF8574T")
 		(at 270.51 87.63 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a8231d98-a84b-41ba-b94e-c14d51da93cf")
+		(uuid "f1ff400b-08dc-4f70-bf0b-8223b76b411f")
 		(property "Reference" "U4"
-			(at 264.16 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 263.40 72.90 0) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "AW9523BTQR"
-			(at 276.86 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(property "Value" "PCF8574T"
+			(at 273.81 72.90 0) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
-			(at 270.51 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
+			(at 270.51 87.63 0) (show_name no) (do_not_autoplace no) (hide yes)
+			(effects (font (size 1.27 1.27)))
 		)
-		(property "Datasheet" "~"
-			(at 270.51 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf"
+			(at 270.51 87.63 0) (show_name no) (do_not_autoplace no) (hide yes)
+			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "16-ch I2C GPIO & LED expander @ 0x58 (AD0=AD1=GND -> all ports boot LOW)"
-			(at 270.51 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(property "Description" "8-bit I/O Expander, I2C interface, interrupt output, fixed address 0x20 (A0=A1=A2=GND), SOIC-16W"
+			(at 270.51 87.63 0) (show_name no) (do_not_autoplace no) (hide yes)
+			(effects (font (size 1.27 1.27)))
 		)
-		(pin "21"
-			(uuid "503c42f2-bc82-4fd5-9365-5ab4276808b2")
-		)
-		(pin "9"
-			(uuid "9dec5bf2-c487-4525-b8df-eaa3efe344a3")
-		)
-		(pin "25"
-			(uuid "252f903a-7818-4d6d-bdb7-df4f20be9624")
-		)
-		(pin "19"
-			(uuid "82a9b130-fdc0-4e3d-8857-8f82215792db")
-		)
-		(pin "20"
-			(uuid "eee6e50f-6a4e-4eeb-ba3f-76a9b6cdb7c1")
-		)
-		(pin "23"
-			(uuid "79e9eb3d-7cff-460d-938c-263b6dfa05e3")
-		)
-		(pin "22"
-			(uuid "298d04f2-6b61-4ddb-8291-0185a8e3ad56")
-		)
-		(pin "18"
-			(uuid "e276ea4e-c5a9-4209-9af3-e281428cd06f")
-		)
-		(pin "24"
-			(uuid "eae3e5b2-293d-4224-97e4-bd2253711966")
-		)
-		(pin "1"
-			(uuid "3d2e9ef3-dc1a-4433-8b32-73e56ed26be3")
-		)
-		(pin "2"
-			(uuid "58e78557-8e9e-4747-88de-f261d1a319b3")
-		)
-		(pin "3"
-			(uuid "e52ea6fa-9a1b-46c1-9ff0-a432699e2fa3")
-		)
-		(pin "4"
-			(uuid "fe07a368-abfb-4b8e-ad66-01751e443dbe")
-		)
-		(pin "14"
-			(uuid "e2ce2214-aeb2-414d-b3f2-d4301e8bd4ba")
-		)
-		(pin "15"
-			(uuid "39b73103-9e5f-4ea1-a160-8ad4ab156298")
-		)
-		(pin "16"
-			(uuid "b00503da-2852-4917-8282-189a30f37755")
-		)
-		(pin "17"
-			(uuid "dfa423eb-e39b-48eb-af4b-38edcaaa9b36")
-		)
-		(pin "5"
-			(uuid "e465f18b-b939-444e-b055-97b2540831c8")
-		)
-		(pin "6"
-			(uuid "c4b7d43e-b851-4f3f-bc09-a26da059e342")
-		)
-		(pin "7"
-			(uuid "1ae037f8-de88-402e-8119-2cd337d9e48e")
-		)
-		(pin "8"
-			(uuid "b609d477-1e22-4021-999e-59f520ac3d04")
-		)
-		(pin "10"
-			(uuid "a588cddf-d3f5-4431-8ce6-20dd2b059afe")
-		)
-		(pin "11"
-			(uuid "8136a8dc-744b-4f66-8fb6-0ac86c5c985d")
-		)
-		(pin "12"
-			(uuid "369dab54-3fbd-47ff-9bed-ff33c6570daf")
-		)
-		(pin "13"
-			(uuid "d416a5b4-4cb7-4436-8dc4-593de278584b")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
+		(pin "1" (uuid "a3ee51cf-a19c-4018-b01d-d6d08692d2d1"))
+		(pin "2" (uuid "4e35024b-c811-4b28-9317-b90c0964e6df"))
+		(pin "3" (uuid "e2bd1aec-d8b1-4039-84d5-de13f7772472"))
+		(pin "4" (uuid "6748cbfc-1fa0-4762-8c99-4a939b14a888"))
+		(pin "5" (uuid "03c62575-4dd3-44c3-a920-cd9521179122"))
+		(pin "6" (uuid "4793502e-e4c3-40a4-a01a-fee7c9ca9be2"))
+		(pin "7" (uuid "512056d9-e709-46a4-a855-6e235cd21936"))
+		(pin "8" (uuid "9f0dd4a9-4e68-4b33-821b-c9798d20903f"))
+		(pin "9" (uuid "4c06f224-158e-4045-9b87-de3aadaf6c81"))
+		(pin "10" (uuid "59cad94e-f974-4e34-86c2-e755ed137d46"))
+		(pin "11" (uuid "0c5331ea-ee43-44f2-acc8-533ad13c80b4"))
+		(pin "12" (uuid "b31ff693-2c48-4b7c-adb5-b442ce36bd44"))
+		(pin "13" (uuid "cc1d0419-4fae-4bd2-9d0f-20f2a6d356cb"))
+		(pin "14" (uuid "972d38d8-53ad-4546-a6e9-64a93ae1337a"))
+		(pin "15" (uuid "9efb1a60-72fb-4561-b51c-ac212f5d7607"))
+		(pin "16" (uuid "cf991d5e-8a2a-4746-9ded-70f7fe0bc853"))
+		(instances (project "NosHub" (path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668" (reference "U4") (unit 1))))
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -20437,7 +20178,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 270.51 120.65 0)
+		(at 270.51 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20447,7 +20188,7 @@
 		(dnp no)
 		(uuid "b0315dc8-c02d-48ce-9b05-4f53ec7f6d74")
 		(property "Reference" "#PWR039"
-			(at 270.51 120.65 0)
+			(at 270.51 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20458,7 +20199,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 270.51 124.45 0)
+			(at 270.51 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23771,17 +23512,17 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5bb51d8-0121-4721-a54d-d3e74c948278")
+		(uuid "7c1e4818-d4dd-4115-86ee-0a90f16cf696")
 	)
 	(wire
 		(pts
-			(xy 270.51 49.53) (xy 270.51 62.23)
+			(xy 270.51 49.53) (xy 270.51 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f5cf6b0b-75ec-47da-9463-d32bd34c9967")
+		(uuid "c86cc53c-917b-431e-9fd2-ac4b26f4e46d")
 	)
 	(wire
 		(pts
@@ -23791,44 +23532,23 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d25a8ff-7d92-4ae2-bdac-8ba46ea3350b")
+		(uuid "11aa5133-bb77-4d73-918e-aec29c6f0eae")
 	)
 	(junction
 		(at 270.51 49.53)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "29a40916-984a-4a25-b834-8af5b0452e10")
+		(uuid "075c2a4f-05d4-4e14-9637-a7b9e1f6a313")
 	)
 	(wire
 		(pts
-			(xy 270.51 113.03) (xy 270.51 120.65)
+			(xy 270.51 100.33) (xy 270.51 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e9e25812-e3a7-47e7-8a67-c8a594daf71e")
-	)
-	(wire
-		(pts
-			(xy 256.54 74.93) (xy 260.35 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9bbce599-9c19-436a-b22a-71a03d9bf80d")
-	)
-	(global_label "I2C_SCL"
-		(shape input)
-		(at 256.54 74.93 180)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "f940744f-85cb-49e0-9d37-ce910ea7dba0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 256.54 74.93 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify right))
-		)
+		(uuid "3304341a-0baf-40a5-b9f1-51c285e32e43")
 	)
 	(wire
 		(pts
@@ -23838,121 +23558,220 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6658b2d5-5b2c-40e1-b4ab-d7a2687e4b42")
+		(uuid "0337987b-1b8f-42f4-bd69-bdff2f2a7974")
 	)
-	(global_label "I2C_SDA"
+	(global_label "I2C_SCL"
 		(shape input)
 		(at 256.54 77.47 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "cc395f5d-4b1a-4af8-8e02-ba21385a3c16")
+		(uuid "4f4182f6-fb68-482e-b62c-0023cd520fd8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 256.54 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
 	)
-	(no_connect
-		(at 260.35 82.55)
-		(uuid "17f897ff-7f82-4e23-9cfc-c352dfb3fbaa")
-	)
 	(wire
 		(pts
-			(xy 256.54 85.09) (xy 260.35 85.09)
+			(xy 256.54 80.01) (xy 260.35 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "72d58f5f-58cd-42c3-aff6-e9e74121c7af")
+		(uuid "38d1e96e-032a-487a-b43c-1bc3fd690b04")
 	)
-	(global_label "ESP_EN"
+	(global_label "I2C_SDA"
 		(shape input)
-		(at 256.54 85.09 180)
+		(at 256.54 80.01 180)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "32d25e92-193a-46ea-940e-112153b61cd5")
+		(uuid "1e3b52f1-162a-4ba1-a8ac-7c2d38dd958b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 256.54 85.09 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(at 256.54 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
 	)
-	(wire
-		(pts
-			(xy 255.27 97.79) (xy 260.35 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a5c9496-5f26-459b-aadf-db29d455a058")
+	(no_connect
+		(at 260.35 85.09)
+		(uuid "af88ca45-318e-45da-95ab-db1bf885a53a")
 	)
 	(wire
 		(pts
-			(xy 255.27 102.87) (xy 260.35 102.87)
+			(xy 255.27 90.17) (xy 260.35 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1ad2c59a-590c-46e3-b655-ea644816ac66")
+		(uuid "34937101-15fb-46fd-9ee9-8f384d1093cf")
 	)
 	(wire
 		(pts
-			(xy 255.27 97.79) (xy 255.27 102.87)
+			(xy 255.27 92.71) (xy 260.35 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "04042735-97c1-4bea-93f4-90b8391ce47c")
+		(uuid "0b342f92-5c01-47ae-9e48-38f8c7c86524")
 	)
 	(wire
 		(pts
-			(xy 255.27 102.87) (xy 255.27 105.41)
+			(xy 255.27 95.25) (xy 260.35 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8db7101e-1641-4027-9b7f-5c6c21ad636e")
+		(uuid "9cec291e-eb8e-4ad1-89d9-6b9678953a63")
+	)
+	(wire
+		(pts
+			(xy 255.27 90.17) (xy 255.27 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8d85f62-7048-46e8-987b-169cde265bd5")
+	)
+	(wire
+		(pts
+			(xy 255.27 92.71) (xy 255.27 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "437ae1d4-2826-4bd3-8d4e-7c8605439200")
+	)
+	(wire
+		(pts
+			(xy 255.27 95.25) (xy 255.27 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82c6fa8a-27e2-47b4-bfd0-5a7b7a0bbb8b")
 	)
 	(junction
-		(at 255.27 102.87)
+		(at 255.27 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "11c445ef-2154-462e-9371-c5f29334f9df")
+		(uuid "6502a6af-d99e-49d0-b509-010a7519c72d")
 	)
-	(no_connect
-		(at 280.67 67.31)
-		(uuid "a73c42e4-af6a-4f14-a83d-25e5584dc652")
+	(junction
+		(at 255.27 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7571534e-1f13-431b-afa5-a5fd5687995c")
 	)
-	(no_connect
-		(at 280.67 69.85)
-		(uuid "b97c7f86-7062-4920-92d9-2f5481057406")
+	(wire
+		(pts
+			(xy 280.67 77.47) (xy 284.48 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d2844c3-ebac-46af-a787-3fb8e4bbd0de")
 	)
-	(no_connect
-		(at 280.67 72.39)
-		(uuid "3491e920-7cbc-4dcc-b2f5-da9650cc1757")
+	(global_label "LCD_SPI_CS"
+		(shape input)
+		(at 284.48 77.47 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "9e64782f-d3cc-4c69-8207-309ba0d6c042")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.48 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
 	)
-	(no_connect
-		(at 280.67 74.93)
-		(uuid "800dec86-f679-4dcb-951b-86765996ce3b")
+	(wire
+		(pts
+			(xy 280.67 80.01) (xy 284.48 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02d77fd4-62d5-409f-82c6-4c4bdb661c54")
 	)
-	(no_connect
-		(at 280.67 77.47)
-		(uuid "86e9141b-d758-434b-a7b6-48b7af1078cb")
+	(global_label "LCD_SPI_SCK"
+		(shape input)
+		(at 284.48 80.01 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "1b0c6915-990c-4b6f-956a-0cba04061635")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.48 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
 	)
-	(no_connect
-		(at 280.67 80.01)
-		(uuid "34d7bbfa-a33a-424e-842d-8023850a2889")
+	(wire
+		(pts
+			(xy 280.67 82.55) (xy 284.48 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26a5fc84-5304-4b3b-ae52-a7dcb930155b")
 	)
-	(no_connect
-		(at 280.67 82.55)
-		(uuid "a4d91638-61f4-4221-8f1e-203aea7034ee")
+	(global_label "LCD_SPI_SDA"
+		(shape input)
+		(at 284.48 82.55 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "2ec41ae7-f5dd-459f-a823-589c21b4b64c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.48 82.55 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
 	)
-	(no_connect
-		(at 280.67 85.09)
-		(uuid "53fb65cc-313b-4c19-865c-348c0b875e0a")
+	(wire
+		(pts
+			(xy 280.67 85.09) (xy 284.48 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8d3b2f6-f8d1-4fe3-98b5-8083e42d4c79")
+	)
+	(global_label "LCD_RST"
+		(shape input)
+		(at 284.48 85.09 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "3cc773bd-dd82-453a-ab0d-35abcde4126b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.48 85.09 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+	)
+	(wire
+		(pts
+			(xy 280.67 87.63) (xy 284.48 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5aa09e1b-2a3b-4c27-a1aa-5f1ed152c8c3")
+	)
+	(global_label "TP_RST"
+		(shape input)
+		(at 284.48 87.63 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "ed8d54fb-6e06-48db-955d-9d5366bfd7cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.48 87.63 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
 	)
 	(wire
 		(pts
@@ -23962,131 +23781,26 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30bc3f91-19f2-490a-b810-c9686d183f23")
+		(uuid "0b8911e5-c028-4493-a43c-a431c1054a40")
 	)
-	(global_label "LCD_SPI_CS"
-		(shape input)
+	(global_label "EXP_P5"
+		(shape bidirectional)
 		(at 284.48 90.17 0)
 		(fields_autoplaced yes)
 		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "946c7e32-8b3c-49d5-932a-7de46c03c953")
+		(uuid "a885ffcb-10b7-4a32-b32e-0fff39a7adf3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 90.17 0) (hide yes) (show_name no) (do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 	)
-	(wire
-		(pts
-			(xy 280.67 92.71) (xy 284.48 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a308b41-0721-47db-a4bf-ba81a814fc7b")
-	)
-	(global_label "LCD_SPI_SCK"
-		(shape input)
-		(at 284.48 92.71 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "8610eba8-d887-4f36-bddc-89abde4016ed")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 92.71 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-	)
-	(wire
-		(pts
-			(xy 280.67 95.25) (xy 284.48 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f23ea37f-2f40-4ca4-9222-9df9f269d25d")
-	)
-	(global_label "LCD_SPI_SDA"
-		(shape input)
-		(at 284.48 95.25 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "0755ff32-922b-4fc2-beda-842170d6dea6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 95.25 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-	)
-	(wire
-		(pts
-			(xy 280.67 97.79) (xy 284.48 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e6b95535-92a8-49c7-9009-bd33cfe467a9")
-	)
-	(global_label "LCD_RST"
-		(shape input)
-		(at 284.48 97.79 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "5bc5163f-45fd-44bb-a18b-a27dafd7909f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 97.79 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-	)
-	(wire
-		(pts
-			(xy 280.67 100.33) (xy 284.48 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3a882fb-4fd3-4517-a5e5-8b910397d579")
-	)
-	(global_label "TP_RST"
-		(shape input)
-		(at 284.48 100.33 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "d6ffe89e-c0ed-4abc-8fce-1dde4bd2a208")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 100.33 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-	)
-	(wire
-		(pts
-			(xy 280.67 102.87) (xy 284.48 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b873215d-08d8-4147-8931-542daf477a5e")
-	)
-	(global_label "AW_P1_5"
-		(shape bidirectional)
-		(at 284.48 102.87 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "5387fc65-e73e-4d51-a19b-705178530b7c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 102.87 0) (hide yes) (show_name no) (do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
+	(no_connect
+		(at 280.67 92.71)
+		(uuid "b5ef9f7a-18fc-401d-9d54-e1e8fa2d1ff4")
 	)
 	(no_connect
-		(at 280.67 105.41)
-		(uuid "627d03c7-839b-415c-83de-8ce61c20cb03")
-	)
-	(no_connect
-		(at 280.67 107.95)
-		(uuid "38f22402-3c62-4549-bad4-c1da90b0d88b")
+		(at 280.67 95.25)
+		(uuid "14760519-ce8e-4545-8b93-cf774859e342")
 	)
 	(sheet
 		(at 105.41 247.65)
