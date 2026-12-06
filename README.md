@@ -3,7 +3,8 @@
 Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1`**, a 4-inch IPS touch display **`ER-TFT040-3`** (`480×480` RGB565 + `GT911` capacitive touch), and a **`PCF8574T`** 8-bit I²C GPIO expander.
 
 KiCad 10 Hierarchical Schematics:
-- **Root sheet:** [`hardware/NosHub.kicad_sch`](hardware/NosHub.kicad_sch) (includes `AP7361-33ER-13` `+5V → +3V3` 1A LDO)
+- **Root sheet:** [`hardware/NosHub.kicad_sch`](hardware/NosHub.kicad_sch)
+- **3.3V Synchronous Buck Regulator:** [`hardware/TLV62569.kicad_sch`](hardware/TLV62569.kicad_sch) (`TLV62569DBVR`, `+5V → +3V3`, `2 A`)
 - **Constant-Current Boost Driver:** [`hardware/MT9284.kicad_sch`](hardware/MT9284.kicad_sch) (`MT9284-28J`, `CC_OUT+` / `CC_OUT-`)
 
 ---
@@ -15,20 +16,21 @@ KiCad 10 Hierarchical Schematics:
 | Ref | Sheet | Part / Value | Package / Footprint | Description |
 | :--- | :---: | :--- | :--- | :--- |
 | `U1` | Root | `ESP32-S3-WROOM-1` *(`N16R8` rec.)* | `PCM_Espressif:ESP32-S3-WROOM-1` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
-| `U2` | Root | `VEML7700` | `VEML7700:VEML7700-TOP` | Digital ambient light sensor (`0x10`), mounted lens-up |
+| `U2` | Root | `VEML7700` | `NosSense:VEML7700` | Digital ambient light sensor (`0x10`), mounted lens-up |
 | `U3` | Root | `LM75A` | `SOIC-8_3.9x4.9mm_P1.27mm` | Onboard I²C digital temperature sensor (`0x48`, `A0=A1=A2=GND`) |
 | `U4` | Root | `PCF8574T` | `SOIC-16W_7.5x10.3mm_P1.27mm` | 8-bit I²C GPIO expander (`0x20`, `A0=A1=A2=GND`) |
-| `U5` | Root | `AP7361-33ER-13` | `SOT-223-3_TabPin2` (`SOT-223R`) | `3.3 V`, `1 A` low-dropout linear regulator (`+5V → +3V3`, MLCC-stable) |
-| `U6` | `MT9284` | `MT9284-28J` | `SOT-23-6` | 1.2 MHz constant-current boost WLED driver (`31.5 mA` @ `~15 V`, built-in `28 V` OVP, `104 mV` FB, direct PWM) |
-| `Q2` | Root | `IRLML6401` | `SOT-23` | Low-loss P-MOSFET power switchover for `PWR_5V` (~23 mV drop @ 0.5 A, blocks back-feed when `USB_VBUS` is present) |
+| `U5` | `MT9284` | `MT9284-28J` | `SOT-23-6` | 1.2 MHz constant-current boost WLED driver (`31.5 mA` @ `~15 V`, built-in `28 V` OVP, `104 mV` FB, direct PWM) |
+| `U6` | `TLV62569` | `TLV62569DBVR` | `SOT-23-5` | `3.32 V`, `2 A`, `1.5 MHz` synchronous buck converter (`+5V → +3V3`, pin-compatible w/ `SY8088` / `MT3410L`) |
+| `Q1` | Root | `IRLML6401` | `SOT-23` | Low-loss P-MOSFET power switchover for `PWR_5V` (~23 mV drop @ 0.5 A, blocks back-feed when `USB_VBUS` is present) |
 | `D1` | Root | `SS24` | `D_SMA` | `USB-C` `VBUS` isolation Schottky diode (prevents `+5V` back-feed into PC USB port) |
-| `D4` | `MT9284` | `SS14` | `D_SMA` | Boost rectifier Schottky diode (`40 V` `1 A`, safe margin above `28 V` OVP) |
+| `D2` | `MT9284` | `SS14` | `D_SMA` | Boost rectifier Schottky diode (`40 V` `1 A`, safe margin above `28 V` OVP) |
 
 ### Inductors
 
 | Ref | Sheet | Value / Part | Package / Footprint | Description |
 | :--- | :---: | :--- | :--- | :--- |
-| `L2` | `MT9284` | `10 µH` (`HPS0630-100MT`) | `L_6.3x6.3_H3` (`6.6×6.4×3.0 mm`) | Molded boost inductor (`5.5 A`) for display LED backlight |
+| `L1` | `MT9284` | `10 µH` (`HPS0630-100MT`) | `L_6.3x6.3_H3` (`6.6×6.4×3.0 mm`) | Molded boost inductor (`5.5 A`) for display LED backlight |
+| `L2` | `TLV62569` | `2.2 µH` (`0630 2R2`) | `L_6.3x6.3_H3` (`6.6×6.4×3.0 mm`) | Molded power inductor for `3.3 V` synchronous buck (`TLV62569`) |
 
 ### Resistors
 
@@ -37,13 +39,15 @@ KiCad 10 Hierarchical Schematics:
 | `R1` | Root | `10 kΩ` | `0603` | `ESP_EN` reset pull-up resistor to `+3V3` |
 | `R2`, `R3` | Root | `5.1 kΩ` | `0603` | `USB-C` `CC1` and `CC2` pull-down resistors to `GND` (`5V` UFP sink) |
 | `R4`, `R5` | Root | `2.2 kΩ` | `0603` | `I2C_SDA` (`R4`) and `I2C_SCL` (`R5`) pull-up resistors to `+3V3` |
-| `R6` | Root | `10 kΩ` | `0603` | External button / `BOOT_IO0` (`ESP32 IO0`) pull-up to `+3V3` |
-| `R7` | Root | `10 kΩ` *(DNP)* | `0603` | Optional pull-down to `GND` on `J8` (`GPIO38` / `DATA3`), leave unpopulated by default |
-| `R8` | Root | `220 Ω` | `0603` | Series ESD / damping resistor for external button input (`J7`) |
-| `R9` | Root | `22 Ω` | `0603` | Series damping resistor on `LCD_PCLK` (`IO42`, place close to `U1`) |
-| `R18` | `MT9284` | `10 kΩ` | `0603` | `BL_PWM` (`IO45`) / `MT9284 EN` pull-down to `GNDPWR` (keeps backlight OFF at boot & `VDD_SPI = 3.3V`) |
-| `R23` | `MT9284` | `3.3 Ω` *(or `3.6 Ω`)* | `0603` | LED current shunt (`104 mV / 3.3 Ω = 31.5 mA`; `3.6 Ω = 28.9 mA`) |
-| `R24` | Root | `10 kΩ` | `0603` | `Q2` (`IRLML6401`) gate pull-down to `GND` (enables `PWR_5V` when `USB_VBUS` is absent) |
+| `R6` | Root | `10 kΩ` | `0603` | `Q1` (`IRLML6401`) gate pull-down to `GND` (enables `PWR_5V` when `USB_VBUS` is absent) |
+| `R7` | Root | `10 kΩ` | `0603` | External button / `BOOT_IO0` (`ESP32 IO0`) pull-up to `+3V3` |
+| `R8` | Root | `10 kΩ` *(DNP)* | `0603` | Optional pull-down to `GND` on `J8` (`GPIO38` / `DATA3`), leave unpopulated by default |
+| `R9` | Root | `220 Ω` | `0603` | Series ESD / damping resistor for external button input (`J7`) |
+| `R10` | Root | `22 Ω` | `0603` | Series damping resistor on `LCD_PCLK` (`IO42`, place close to `U1`) |
+| `R11` | `MT9284` | `10 kΩ` | `0603` | `BL_PWM` (`IO45`) / `MT9284 EN` pull-down to `GNDPWR` (keeps backlight OFF at boot & `VDD_SPI = 3.3V`) |
+| `R12` | `MT9284` | `3.3 Ω` *(or `3.6 Ω`)* | `0603` | LED current shunt (`104 mV / 3.3 Ω = 31.5 mA`; `3.6 Ω = 28.9 mA`) |
+| `R13` | `TLV62569` | `68 kΩ` | `0603` | `TLV62569` feedback top resistor (`Vout = 0.6 × (1 + 68k/15k) = 3.32 V`) |
+| `R14` | `TLV62569` | `15 kΩ` | `0603` | `TLV62569` feedback bottom resistor to `GNDPWR` |
 
 ### Capacitors
 
@@ -51,7 +55,7 @@ KiCad 10 Hierarchical Schematics:
 | :--- | :---: | :---: | :---: | :--- |
 | `C1` | Root | `1 µF` | `0603` | `ESP_EN` power-on reset RC delay capacitor |
 | `C2`, `C3` | Root | `100 nF` (`0603`), `22 µF` (`0805`) | `0603` + `0805` | `U1` (`ESP32-S3`) `+3V3` decoupling (`C2` placed right next to pin 2) |
-| `C4` | Root | `22 µF` | `0805` | Main `+5V` input bulk capacitor (after `D1`/`Q2`) |
+| `C4` | Root | `22 µF` | `0805` | Main `+5V` input bulk capacitor (after `D1`/`Q1`) |
 | `C5` | Root | `100 nF` | `0603` | `U2` (`VEML7700`) `+3V3` supply decoupling |
 | `C6` | Root | `100 nF` | `0603` | `U3` (`LM75A`) `+3V3` supply decoupling |
 | `C7`, `C8` | Root | `100 nF` (×2) | `0603` | `+3V3` HF decoupling on external I²C connectors `J3`, `J4` (`I2C_EXT`) |
@@ -61,10 +65,11 @@ KiCad 10 Hierarchical Schematics:
 | `C13` | Root | `10 nF` | `0603` | Hardware debounce & RF filter for external button `J7` (`BTN_BOOT`) |
 | `C14`, `C16` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | Display logic supply `VDD` decoupling (`J9` pin 5, `+3V3`) |
 | `C15`, `C17` | Root | `4.7 µF` (`0603`), `100 nF` (`0603`) | `0603` + `0603` | Touch controller supply `TP-VCL` decoupling (`J9` pin 39, `+3V3`) |
-| `C18` | Root | `10 µF` (`25V`) | `0805` | `AP7361-33ER-13` (`U5`) `+5V` input bulk capacitor |
-| `C19`, `C20` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `AP7361-33ER-13` (`U5`) `+3V3` output bulk & HF bypass capacitors |
-| `C25`, `C26` | `MT9284` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `MT9284` `+5V` input filter |
-| `C28`, `C29` | `MT9284` | `10 µF` (`50V 1206`), `100 nF` (`50V 0603`) | `1206` + `0603` | `CC_OUT+` boost output filter |
+| `C18`, `C19` | `MT9284` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `MT9284` (`U5`) `+5V` input filter |
+| `C20`, `C21` | `MT9284` | `10 µF` (`50V 1206`), `100 nF` (`50V 0603`) | `1206` + `0603` | `MT9284` (`U5`) `CC_OUT+` boost output filter |
+| `C22`, `C23` | `TLV62569` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+5V` input bulk & HF bypass capacitors |
+| `C24` | `TLV62569` | `10 pF` (`50V`) | `0603` | `TLV62569` (`U6`) feedforward capacitor (`Cff`) across `R13` for fast Wi-Fi transient response |
+| `C25`, `C26` | `TLV62569` | `22 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+3V3` output bulk & HF bypass capacitors |
 
 ---
 
@@ -73,30 +78,32 @@ KiCad 10 Hierarchical Schematics:
 | Ref | Schematic Label | Connector Type / Footprint | Pinout | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **`J1`** | `USB-C` | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | USB 2.0 Type-C (`VBUS → D1 → +5V`, `D-`, `D+`, `CC1/CC2`) | Firmware flashing & debugging via native USB-JTAG/CDC + dev power |
-| **`J2`** | `PWR_5V` | **JST PH 2.0mm 2-pin SMD Vertical** (`B2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q2 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
-| **`J3`, `J4`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Vertical** (`53398-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
-| **`J5`** | `DATA1` *(I2S_MIC)* | **JST 1.25mm (PicoBlade) 5-pin SMD Vertical** (`53398-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
-| **`J6`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Vertical** (`53398-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GNDPWR`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
-| **`J7`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Vertical** (`53398-0271`) | `1: BOOT_IO0` *(via `R8 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
-| **`J8`** | `DATA3` | **JST 1.25mm (PicoBlade) 3-pin SMD Vertical** (`53398-0371`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO38` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
+| **`J2`** | `PWR_5V` | **JST PH 2.0mm 2-pin SMD Horizontal** (`S2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GNDPWR` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
+| **`J3`, `J4`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Horizontal** (`53261-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
+| **`J5`** | `DATA1` *(I2S_MIC)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
+| **`J6`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GNDPWR`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
+| **`J7`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R9 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
+| **`J8`** | `DATA3` | **JST 1.25mm (PicoBlade) 3-pin SMD Horizontal** (`53261-0371`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO38` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
 | **`J9`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Standard ER-TFT040-3 40-pin FPC | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
 | **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` |
 | **`JP2`** | `BOOT` | `SolderJumper-2` (`Open`) | `1: GND`, `2: BOOT_IO0` (`IO0`) | Tweezer service pads — forces `USB Download Boot` mode at power-up |
-| **`JP3`** | `5V_LDO_ISO` | `SolderJumper-2` (`Open`) | `1: +5V`, `2: U5 VIN` | Isolates `AP7361` LDO input from `+5V` bus for standalone bring-up |
-| **`JP4`** | `3V3_ISO` | `SolderJumper-2` (`Open`) | `1: U5 VOUT`, `2: +3V3` | Isolates `AP7361` `+3V3` output from main board until verified |
-| **`JP5`** | `5V_CC_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: CC_VIN_5V` | Isolates `MT9284` boost input from `+5V` bus for standalone bring-up |
-| **`JP6`** | `CC_OUT+_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT+` (driver), `2: CC_OUT+` (load) | Isolates `MT9284` positive output from load (`J9`) |
-| **`JP7`** | `CC_OUT-_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT-` (shunt), `2: CC_OUT-` (load) | Isolates `MT9284` current-sense return from load (`J9`) |
+| **`JP3`** | `5V_CC_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: CC_VIN_5V` | Isolates `MT9284` boost input from `+5V` bus for standalone bring-up |
+| **`JP4`** | `CC_OUT+_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT+` (driver), `2: CC_OUT+` (load) | Isolates `MT9284` positive output from load (`J9`) |
+| **`JP5`** | `CC_OUT-_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT-` (shunt), `2: CC_OUT-` (load) | Isolates `MT9284` current-sense return from load (`J9`) |
+| **`JP6`** | `5V_3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: U6 VIN` | Isolates `TLV62569` buck input from `+5V` bus for standalone bring-up |
+| **`JP7`** | `3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: U6 VOUT`, `2: +3V3` | Isolates `TLV62569` `+3V3` output from main board until verified |
+| **`NT1`**, **`NT2`** | `NetTie_2` | `NetTie-2_SMD_Pad0.5mm` | `NT1`: `PWR_USB_VBUS ↔ USB_VBUS_SENSE`<br>`NT2`: `GNDPWR ↔ GND` | Single-point netclass ties |
 
 ### Debug & Bring-Up Test Pads (`NosInputOutput:TestPoint_Pad_1.0x1.0mm`)
 
-- **Root sheet (`TP1`–`TP11`):**
-  - I²C (`R4`/`R5`): `TP1` (`I2C_SDA`), `TP2` (`I2C_SCL`)
-  - Power: `TP3` (`GNDPWR`), `TP4` (`+5V`), `TP5` (`+3V3`)
-  - `DATA1` (`J5`): `TP6` (`GPIO3`), `TP7` (`GPIO2`), `TP8` (`GPIO1`)
-  - `DATA2` (`J6`): `TP9` (`RX`), `TP10` (`TX`)
-  - `DATA3` (`J8`): `TP11` (`GPIO38`)
-- **`MT9284` (CC Boost, `TP16`, `TP18`, `TP19`):** `TP16` (`CC_VIN_5V`), `TP18` (`CC_OUT+`), `TP19` (`CC_OUT-`) — converter side of `JP5`/`JP6`/`JP7`.
+- **Root sheet (`TP1`–`TP10`):**
+  - I²C (`R4`/`R5`): `TP1` (`I2C_SCL`), `TP2` (`I2C_SDA`)
+  - Power: `TP3` (`GNDPWR`), `TP4` (`+5V`)
+  - `DATA1` (`J5`): `TP5` (`GPIO3`), `TP6` (`GPIO2`), `TP7` (`GPIO1`)
+  - `DATA2` (`J6`): `TP8` (`RX`), `TP9` (`TX`)
+  - `DATA3` (`J8`): `TP10` (`GPIO38`)
+- **`MT9284` (CC Boost, `TP11`–`TP13`):** `TP11` (`CC_VIN_5V`), `TP12` (`CC_OUT+`), `TP13` (`CC_OUT-`) — converter side of `JP3`/`JP4`/`JP5`.
+- **`TLV62569` (3.3V Buck, `TP14`):** `TP14` (`+3V3`) — converter side of `JP7`.
 
 ---
 
@@ -110,7 +117,7 @@ KiCad 10 Hierarchical Schematics:
 
 | GPIO | Net Name | Connection / Firmware Role | Notes |
 | :---: | :--- | :--- | :--- |
-| `IO0` | `BOOT_IO0` | `J7 (BTN_BOOT)` + `JP2 (BOOT)` service pads | User button (active `LOW`, `R6 10k` pull-up + `C13 10n`) & Download Boot strapping pin |
+| `IO0` | `BOOT_IO0` | `J7 (BTN_BOOT)` + `JP2 (BOOT)` service pads | User button (active `LOW`, `R7 10k` pull-up + `C13 10n`) & Download Boot strapping pin |
 | `IO1` | `GPIO1` | `J5 (DATA1)` pin 5 *(e.g. I2S `BCLK`)* | Direct ESP32 GPIO |
 | `IO2` | `GPIO2` | `J5 (DATA1)` pin 4 *(e.g. I2S `WS`)* | Direct ESP32 GPIO |
 | `IO3` | `GPIO3` | `J5 (DATA1)` pin 3 *(e.g. I2S `DIN`)* | Direct ESP32 GPIO |
@@ -133,14 +140,14 @@ KiCad 10 Hierarchical Schematics:
 | `IO20` | `USB_D+` | `J1` USB-C `D+` | Native USB Serial/JTAG |
 | `IO21` | `DB3` | RGB565 **`B2`** (`J9` pin 19) | `data_gpio_nums[2]` |
 | `IO35..37` | *NC* | *Internal Octal PSRAM bus* | **Do not use!** |
-| `IO38` | `GPIO38` | `J8 (DATA3)` pin 3 | Fast direct GPIO (non-strapping; optional `R7` DNP pad) |
+| `IO38` | `GPIO38` | `J8 (DATA3)` pin 3 | Fast direct GPIO (non-strapping; optional `R8` DNP pad) |
 | `IO39` | `LCD_HS` | RGB `HSYNC` (`J9` pin 15) | Horizontal sync |
 | `IO40` | `LCD_VS` | RGB `VSYNC` (`J9` pin 14) | Vertical sync |
 | `IO41` | `LCD_DE` | RGB `DE` (`J9` pin 13) | Data Enable |
-| `IO42` | `LCD_PCLK` | RGB `PCLK` via `R9 (22 Ω)` (`J9` pin 12) | Pixel clock |
+| `IO42` | `LCD_PCLK` | RGB `PCLK` via `R10 (22 Ω)` (`J9` pin 12) | Pixel clock |
 | `IO43` | `TX` | `J6 (DATA2)` pin 3 *(e.g. Radar UART `RX`)* | Direct ESP32 GPIO / `U0TXD` |
 | `IO44` | `RX` | `J6 (DATA2)` pin 2 *(e.g. Radar UART `TX`)* | Direct ESP32 GPIO / `U0RXD` |
-| `IO45` | `BL_PWM` | `MT9284` sheet `BL_PWM` (`EN` pin) | Active `HIGH` / PWM `20 kHz – 1 MHz` (`LOW` = OFF at boot via `10k` `R18`) |
+| `IO45` | `BL_PWM` | `MT9284` sheet `BL_PWM` (`EN` pin) | Active `HIGH` / PWM `20 kHz – 1 MHz` (`LOW` = OFF at boot via `10k` `R11`) |
 | `IO46` | `DB10` | RGB565 **`G4`** (`J9` pin 26) | `data_gpio_nums[9]` *(strapping input, internal WPD; safe on High-Z ST7701S input)* |
 | `IO47` | `DB2` | RGB565 **`B1`** (`J9` pin 18) | `data_gpio_nums[1]` |
 | `IO48` | `DB1` | RGB565 **`B0`** (Blue LSB, `J9` pin 17) | `data_gpio_nums[0]` |
