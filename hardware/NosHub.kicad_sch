@@ -7310,193 +7310,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:GNDPWR"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "GNDPWR"
-				(at 0 -3.302 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "GNDPWR_0_1"
-				(polyline
-					(pts
-						(xy -1.016 -1.27) (xy -1.27 -2.032) (xy -1.27 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.508 -1.27) (xy -0.762 -2.032) (xy -0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy -0.254 -2.032) (xy -0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 -1.27) (xy 0.254 -2.032) (xy 0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy -1.016 -1.27) (xy -1.016 -1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy 0.762 -2.032) (xy 0.762 -2.032) (xy 0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GNDPWR_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -8042,12 +7855,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b3602e50-1892-4489-b80d-ce1374452633")
-	)
-	(junction
-		(at 151.13 204.47)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b49ef665-d30e-443d-a691-9b291a1d3166")
 	)
 	(junction
 		(at 115.57 29.21)
@@ -8868,16 +8675,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 204.47) (xy 151.13 207.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34b983df-6ea3-4212-8dff-469e8d4bc287")
-	)
-	(wire
-		(pts
 			(xy 69.85 60.96) (xy 64.77 60.96)
 		)
 		(stroke
@@ -9128,16 +8925,6 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 204.47) (xy 142.24 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5649237e-5fc1-4067-bc7b-f221b5de6c17")
-	)
-	(wire
-		(pts
 			(xy 274.32 241.3) (xy 274.32 243.84)
 		)
 		(stroke
@@ -9285,16 +9072,6 @@
 			(type default)
 		)
 		(uuid "6536e785-3f31-43e4-8fdb-b2f845365c8d")
-	)
-	(wire
-		(pts
-			(xy 138.43 207.01) (xy 138.43 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65636bca-b1d1-42b1-99f7-57ef95eca361")
 	)
 	(wire
 		(pts
@@ -10648,16 +10425,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 201.93) (xy 151.13 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecf4edef-62ed-427b-b029-d51ea02432b3")
-	)
-	(wire
-		(pts
 			(xy 383.54 53.34) (xy 381 53.34)
 		)
 		(stroke
@@ -10835,16 +10602,6 @@
 			(type default)
 		)
 		(uuid "f8d3b2f6-f8d1-4fe3-98b5-8083e42d4c79")
-	)
-	(wire
-		(pts
-			(xy 147.32 204.47) (xy 151.13 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f96baf54-afe1-48a7-bf25-1b1dcd697f90")
 	)
 	(wire
 		(pts
@@ -13074,83 +12831,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 151.13 207.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "07281624-2d7b-4ef7-b161-5ae162c6d049")
-		(property "Reference" "#PWR021"
-			(at 151.13 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 151.13 210.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 149.86 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a7d8b57e-0c9b-48a8-89d9-b8f1ced2a932")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 378.46 127 270)
 		(unit 1)
 		(body_style 1)
@@ -13538,7 +13218,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 280.67 205.74 0)
 		(unit 1)
 		(body_style 1)
@@ -13559,7 +13239,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 280.67 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15686,83 +15366,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
-		(at 138.43 207.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "46536240-63cb-479c-b0ec-061a327dc78f")
-		(property "Reference" "#PWR019"
-			(at 138.43 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 138.43 210.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eb94952c-3bb5-4549-944f-1f3afaf18624")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 346.71 167.64 90)
 		(unit 1)
@@ -16413,7 +16016,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 123.19 178.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16704,7 +16307,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 290.83 195.58 270)
 		(unit 1)
 		(body_style 1)
@@ -16725,7 +16328,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 288.2 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17961,7 +17564,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 105.41 172.72 0)
 		(unit 1)
 		(body_style 1)
@@ -17982,7 +17585,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 105.41 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18500,7 +18103,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 149.86 173.99 0)
 		(unit 1)
 		(body_style 1)
@@ -18521,7 +18124,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 149.86 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18571,86 +18174,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 144.78 204.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7f088399-2fa6-4e04-8bb6-a4b5fcae9dfc")
-		(property "Reference" "NT2"
-			(at 144.78 201.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 144.78 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 144.78 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 144.78 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single star point joining PWR_GND (5V power stage) to main 3.3V GND plane"
-			(at 144.78 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8811c919-4f7d-4cc7-9b42-fa8e7a50a78e")
-		)
-		(pin "2"
-			(uuid "f69d73b4-5d7f-4766-bac5-94b59684b100")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "NT2")
 					(unit 1)
 				)
 			)
@@ -19519,83 +19042,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 151.13 201.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "98e4876e-c66f-4f97-90bf-ddb6acbbe50b")
-		(property "Reference" "#FLG03"
-			(at 151.13 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 151.13 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 149.86 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 149.86 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2f911a39-1f93-44a8-b605-92c6144f4b7c")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Transistor_FET:IRLML6401")
 		(at 134.62 167.64 90)
 		(unit 1)
@@ -20452,7 +19898,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 266.7 205.74 0)
 		(unit 1)
 		(body_style 1)
@@ -20473,7 +19919,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 266.7 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21118,7 +20564,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 38.1 270.51 0)
 		(unit 1)
 		(body_style 1)
@@ -21139,7 +20585,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 39.6 274.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21507,7 +20953,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 30.48 270.51 0)
 		(unit 1)
 		(body_style 1)
@@ -21528,7 +20974,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 29 274.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22282,7 +21728,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 306.07 203.2 0)
 		(unit 1)
 		(body_style 1)
@@ -22303,7 +21749,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 306.07 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)

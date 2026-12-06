@@ -44,10 +44,10 @@ KiCad 10 Hierarchical Schematics:
 | `R8` | Root | `10 kΩ` *(DNP)* | `0603` | Optional pull-down to `GND` on `J8` (`GPIO38` / `DATA3`), leave unpopulated by default |
 | `R9` | Root | `220 Ω` | `0603` | Series ESD / damping resistor for external button input (`J7`) |
 | `R10` | Root | `22 Ω` | `0603` | Series damping resistor on `LCD_PCLK` (`IO42`, place close to `U1`) |
-| `R11` | `MT9284` | `10 kΩ` | `0603` | `BL_PWM` (`IO45`) / `MT9284 EN` pull-down to `GNDPWR` (keeps backlight OFF at boot & `VDD_SPI = 3.3V`) |
+| `R11` | `MT9284` | `10 kΩ` | `0603` | `BL_PWM` (`IO45`) / `MT9284 EN` pull-down to `GND` (keeps backlight OFF at boot & `VDD_SPI = 3.3V`) |
 | `R12` | `MT9284` | `3.3 Ω` *(or `3.6 Ω`)* | `0603` | LED current shunt (`104 mV / 3.3 Ω = 31.5 mA`; `3.6 Ω = 28.9 mA`) |
 | `R13` | `TLV62569` | `68 kΩ` | `0603` | `TLV62569` feedback top resistor (`Vout = 0.6 × (1 + 68k/15k) = 3.32 V`) |
-| `R14` | `TLV62569` | `15 kΩ` | `0603` | `TLV62569` feedback bottom resistor to `GNDPWR` |
+| `R14` | `TLV62569` | `15 kΩ` | `0603` | `TLV62569` feedback bottom resistor to `GND` |
 
 ### Capacitors
 
@@ -78,10 +78,10 @@ KiCad 10 Hierarchical Schematics:
 | Ref | Schematic Label | Connector Type / Footprint | Pinout | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **`J1`** | `USB-C` | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | USB 2.0 Type-C (`VBUS → D1 → +5V`, `D-`, `D+`, `CC1/CC2`) | Firmware flashing & debugging via native USB-JTAG/CDC + dev power |
-| **`J2`** | `PWR_5V` | **JST PH 2.0mm 2-pin SMD Horizontal** (`S2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GNDPWR` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
+| **`J2`** | `PWR_5V` | **JST PH 2.0mm 2-pin SMD Horizontal** (`S2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
 | **`J3`, `J4`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Horizontal** (`53261-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
 | **`J5`** | `DATA1` *(I2S_MIC)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
-| **`J6`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GNDPWR`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
+| **`J6`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
 | **`J7`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R9 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
 | **`J8`** | `DATA3` | **JST 1.25mm (PicoBlade) 3-pin SMD Horizontal** (`53261-0371`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO38` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
 | **`J9`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Standard ER-TFT040-3 40-pin FPC | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
@@ -92,18 +92,34 @@ KiCad 10 Hierarchical Schematics:
 | **`JP5`** | `CC_OUT-_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT-` (shunt), `2: CC_OUT-` (load) | Isolates `MT9284` current-sense return from load (`J9`) |
 | **`JP6`** | `5V_3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: U6 VIN` | Isolates `TLV62569` buck input from `+5V` bus for standalone bring-up |
 | **`JP7`** | `3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: U6 VOUT`, `2: +3V3` | Isolates `TLV62569` `+3V3` output from main board until verified |
-| **`NT1`**, **`NT2`** | `NetTie_2` | `NetTie-2_SMD_Pad0.5mm` | `NT1`: `PWR_USB_VBUS ↔ USB_VBUS_SENSE`<br>`NT2`: `GNDPWR ↔ GND` | Single-point netclass ties |
+| **`NT1`** | `NetTie_2` | `NetTie-2_SMD_Pad0.5mm` | `PWR_USB_VBUS ↔ USB_VBUS_SENSE` | Single-point netclass tie (`Power` → `Q1` gate sense) |
 
 ### Debug & Bring-Up Test Pads (`NosInputOutput:TestPoint_Pad_1.0x1.0mm`)
 
 - **Root sheet (`TP1`–`TP10`):**
   - I²C (`R4`/`R5`): `TP1` (`I2C_SCL`), `TP2` (`I2C_SDA`)
-  - Power: `TP3` (`GNDPWR`), `TP4` (`+5V`)
+  - Power: `TP3` (`GND`), `TP4` (`+5V`)
   - `DATA1` (`J5`): `TP5` (`GPIO3`), `TP6` (`GPIO2`), `TP7` (`GPIO1`)
   - `DATA2` (`J6`): `TP8` (`RX`), `TP9` (`TX`)
   - `DATA3` (`J8`): `TP10` (`GPIO38`)
 - **`MT9284` (CC Boost, `TP11`–`TP13`):** `TP11` (`CC_VIN_5V`), `TP12` (`CC_OUT+`), `TP13` (`CC_OUT-`) — converter side of `JP3`/`JP4`/`JP5`.
 - **`TLV62569` (3.3V Buck, `TP14`):** `TP14` (`+3V3`) — converter side of `JP7`.
+
+### Power Converter Design Notes
+
+- **`TLV62569DBVR` (`U6`, `+5V → +3V3` 2 A 1.5 MHz Synchronous Buck):**
+  - Feedback reference: `V_FB = 0.6 V` (±1.5% typ)
+  - Output voltage divider: `V_OUT = V_FB × (1 + R13 / R14) = 0.6 × (1 + 68 kΩ / 15 kΩ) = 3.320 V` (+0.6%)
+  - `R14 = 15 kΩ ≤ 200 kΩ` (TI recommendation; divider current `3.32 V / 83 kΩ = 40 µA`)
+  - `C24` (`10 pF` across `R13`): feedforward (`Cff`) for fast Wi-Fi load transients
+  - `L2 = 2.2 µH` (`0630` molded), `Cin = C22 10 µF + C23 100 nF`, `Cout = C25 22 µF + C26 100 nF`
+  - Pin-to-pin compatible `SOT-23-5` alternatives: `MT3410L`, `SY8088`
+- **`MT9284-28J` (`U5`, 1.2 MHz Constant-Current Boost WLED Driver):**
+  - Feedback reference: `V_FB = 104 mV` (`0.104 V` typ)
+  - LED current shunt: `I_LED = V_FB / R12 = 0.104 V / 3.3 Ω = 31.5 mA` (alt: `3.6 Ω` → `28.9 mA`), `P_R12 = I_LED² × R12 = 3.3 mW`
+  - Target load (`ER-TFT040-3`): 5S2P WLEDs, `Vf = 15 V` typ (`16 V` max), `If = 30–40 mA`
+  - Built-in `28 V` OVP on Pin 5 (`OV`) → `D2` (`SS14`, `40 V`) has >12 V margin
+  - Direct PWM dimming on Pin 4 (`EN` / `BL_PWM`): `20 kHz – 1 MHz`, with `R11` (`10 kΩ`) pull-down to `GND`
 
 ---
 

@@ -9,7 +9,7 @@
 		(date "2026-12-06")
 		(rev "1.4")
 		(company "Nos")
-		(comment 1 "5V to 3.32V 2A 1.5MHz synchronous buck (R10=68k, R11=15k, L1=2.2uH)")
+		(comment 1 "5V to 3.32V 2A 1.5MHz synchronous buck (R13=68k, R14=15k, L2=2.2uH)")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -957,7 +957,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:GNDPWR"
+		(symbol "power:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -972,7 +972,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
-				(at 0 -5.08 0)
+				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -982,8 +982,8 @@
 					)
 				)
 			)
-			(property "Value" "GNDPWR"
-				(at 0 -3.302 0)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -993,7 +993,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 -1.27 0)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1004,17 +1004,6 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1025,7 +1014,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "global ground"
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1036,34 +1025,21 @@
 					)
 				)
 			)
-			(symbol "GNDPWR_0_1"
-				(polyline
-					(pts
-						(xy -1.016 -1.27) (xy -1.27 -2.032) (xy -1.27 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
+			)
+			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy -0.508 -1.27) (xy -0.762 -2.032) (xy -0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 0)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -1073,56 +1049,8 @@
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy -0.254 -2.032) (xy -0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 -1.27) (xy 0.254 -2.032) (xy 0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy -1.016 -1.27) (xy -1.016 -1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy 0.762 -2.032) (xy 0.762 -2.032) (xy 0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 			)
-			(symbol "GNDPWR_1_1"
+			(symbol "GND_1_1"
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
@@ -1660,7 +1588,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 109.22 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -1681,7 +1609,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 109.22 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1737,7 +1665,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 83.82 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -1758,7 +1686,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 83.82 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1976,7 +1904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 167.64 115.57 0)
 		(unit 1)
 		(body_style 1)
@@ -1997,7 +1925,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 167.64 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2186,7 +2114,7 @@
 				)
 			)
 		)
-		(property "Description" "FB bottom resistor to GNDPWR"
+		(property "Description" "FB bottom resistor to GND"
 			(at 167.64 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -2524,7 +2452,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 198.12 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -2545,7 +2473,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 198.12 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2772,7 +2700,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 71.12 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -2793,7 +2721,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 71.12 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2930,7 +2858,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 185.42 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -2951,7 +2879,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 185.42 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3086,6 +3014,18 @@
 				)
 			)
 		)
+	)
+	(text "DESIGN NOTES - TLV62569DBVR (U6, 2A 1.5MHz Sync Buck):\n  Vfb  = 0.6 V (typ, +/-1.5%)\n  Vout = Vfb * (1 + R13 / R14)\n       = 0.6 * (1 + 68k / 15k) = 3.320 V (+0.6%)\n\n  R14 <= 200k (TI datasheet) -> I_div = 3.32V / 83k = 40 uA\n  C24 (10pF) across R13: feedforward (Cff) for fast Wi-Fi transients\n  L2 = 2.2 uH (0630 molded), Cin = 10u + 100n, Cout = 22u + 100n\n  Pin-to-pin compatible: TLV62569 / MT3410L / SY8088 (SOT-23-5)"
+		(exclude_from_sim no)
+		(at 38.1 142.24 0)
+		(effects
+			(font
+				(face "Courier New")
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "62569000-1111-4000-8000-000000000001")
 	)
 	(sheet_instances
 		(path "/"

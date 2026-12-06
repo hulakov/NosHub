@@ -1141,7 +1141,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:GNDPWR"
+		(symbol "power:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1156,7 +1156,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
-				(at 0 -5.08 0)
+				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1166,8 +1166,8 @@
 					)
 				)
 			)
-			(property "Value" "GNDPWR"
-				(at 0 -3.302 0)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1177,7 +1177,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 -1.27 0)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1188,17 +1188,6 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1209,7 +1198,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "global ground"
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1220,34 +1209,21 @@
 					)
 				)
 			)
-			(symbol "GNDPWR_0_1"
-				(polyline
-					(pts
-						(xy -1.016 -1.27) (xy -1.27 -2.032) (xy -1.27 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
+			)
+			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy -0.508 -1.27) (xy -0.762 -2.032) (xy -0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 0)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -1257,56 +1233,8 @@
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy -0.254 -2.032) (xy -0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 -1.27) (xy 0.254 -2.032) (xy 0.254 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy -1.016 -1.27) (xy -1.016 -1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.27) (xy 0.762 -2.032) (xy 0.762 -2.032) (xy 0.762 -2.032)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 			)
-			(symbol "GNDPWR_1_1"
+			(symbol "GND_1_1"
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
@@ -1966,7 +1894,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 175.26 125.73 0)
 		(unit 1)
 		(body_style 1)
@@ -1987,7 +1915,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 175.26 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2198,7 +2126,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 195.58 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -2219,7 +2147,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 195.58 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,7 +2282,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 83.82 91.44 0)
 		(unit 1)
 		(body_style 1)
@@ -2375,7 +2303,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 83.82 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2431,7 +2359,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 109.22 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -2452,7 +2380,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 109.22 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2918,7 +2846,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 180.34 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -2939,7 +2867,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 180.34 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,7 +2977,7 @@
 				)
 			)
 		)
-		(property "Description" "BL_PWM (IO45) / EN pull-down to GNDPWR"
+		(property "Description" "BL_PWM (IO45) / EN pull-down to GND"
 			(at 71.12 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3076,7 +3004,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 71.12 125.73 0)
 		(unit 1)
 		(body_style 1)
@@ -3097,7 +3025,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 71.12 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3628,7 +3556,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
+		(lib_id "power:GND")
 		(at 71.12 91.44 0)
 		(unit 1)
 		(body_style 1)
@@ -3649,7 +3577,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
+		(property "Value" "GND"
 			(at 71.12 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3703,6 +3631,18 @@
 				)
 			)
 		)
+	)
+	(text "DESIGN NOTES - MT9284-28J (U5, 1.2MHz CC Boost WLED Driver):\n  Vfb  = 104 mV (0.104 V typ)\n  Iled = Vfb / R12\n       = 0.104 V / 3.3 R = 31.5 mA  (alt: 3.6 R -> 28.9 mA)\n  P_R12 = Iled^2 * R12 = 3.3 mW (0603 safe)\n\n  Load (ER-TFT040-3): 5S2P WLEDs, Vf = 15V typ (16V max), If = 30-40 mA\n  OVP (Pin 5 OV): 28 V built-in -> D2 (SS14, 40V) has >12V margin\n  Dimming (Pin 4 EN / BL_PWM): direct PWM 20 kHz - 1 MHz (R11 10k pull-down)"
+		(exclude_from_sim no)
+		(at 38.1 142.24 0)
+		(effects
+			(font
+				(face "Courier New")
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "92840000-1111-4000-8000-000000000001")
 	)
 	(sheet_instances
 		(path "/"
