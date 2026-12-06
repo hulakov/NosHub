@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "NosPower") (type "KiCad") (uri "${KIPRJMOD}/../../NosLib/NosPower.kicad_sym") (options "") (descr "Nos power converters and regulators"))
+)

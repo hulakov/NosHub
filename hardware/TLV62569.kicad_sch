@@ -786,17 +786,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "NosHub:TLV62569DBVR"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "Regulator_Switching:TLV62569DBV"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -7.62 9.525 0)
+				(at -5.08 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -806,8 +803,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "TLV62569DBVR"
-				(at -7.62 -9.525 0)
+			(property "Value" "TLV62569DBV"
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -818,6 +815,30 @@
 				)
 			)
 			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 1.27 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tlv62569.pdf"
+				(at -6.35 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "High Efficiency Synchronous Buck Converter, Adjustable Output 0.6V-5.5V, 2A, SOT-23-5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -828,7 +849,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv62569.pdf"
+			(property "ki_keywords" "Step-Down Buck DC-DC Regulator Adjustable"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -839,7 +860,7 @@
 					)
 				)
 			)
-			(property "Description" "2A 1.5MHz Synchronous Buck Converter, 2.5-5.5V, SOT-23-5"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -850,10 +871,10 @@
 					)
 				)
 			)
-			(symbol "TLV62569DBVR_0_1"
+			(symbol "TLV62569DBV_0_1"
 				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -863,9 +884,9 @@
 					)
 				)
 			)
-			(symbol "TLV62569DBVR_1_1"
+			(symbol "TLV62569DBV_1_1"
 				(pin input line
-					(at -10.16 0 0)
+					(at -7.62 0 0)
 					(length 2.54)
 					(name "EN"
 						(effects
@@ -883,7 +904,7 @@
 					)
 				)
 				(pin power_in line
-					(at -10.16 -5.08 0)
+					(at 0 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -900,8 +921,8 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 10.16 5.08 180)
+				(pin power_out line
+					(at 7.62 2.54 180)
 					(length 2.54)
 					(name "SW"
 						(effects
@@ -919,7 +940,7 @@
 					)
 				)
 				(pin power_in line
-					(at -10.16 5.08 0)
+					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "VIN"
 						(effects
@@ -937,7 +958,7 @@
 					)
 				)
 				(pin input line
-					(at 10.16 -5.08 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "FB"
 						(effects
@@ -1306,7 +1327,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 88.9) (xy 116.84 88.9)
+			(xy 109.22 86.36) (xy 119.38 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1326,7 +1347,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 93.98) (xy 144.78 102.87)
+			(xy 144.78 86.36) (xy 144.78 102.87)
 		)
 		(stroke
 			(width 0)
@@ -1336,7 +1357,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 93.98) (xy 109.22 99.06)
+			(xy 127 93.98) (xy 127 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1346,7 +1367,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 93.98) (xy 144.78 93.98)
+			(xy 134.62 86.36) (xy 144.78 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1386,16 +1407,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 93.98) (xy 109.22 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f82be8f-af2a-5eff-bfa4-8498a35bfc0c")
-	)
-	(wire
-		(pts
 			(xy 167.64 97.79) (xy 167.64 107.95)
 		)
 		(stroke
@@ -1416,7 +1427,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 83.82) (xy 109.22 88.9)
+			(xy 109.22 83.82) (xy 109.22 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1436,7 +1447,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 83.82) (xy 148.59 83.82)
+			(xy 134.62 83.82) (xy 148.59 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1446,7 +1457,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 83.82) (xy 116.84 83.82)
+			(xy 55.88 83.82) (xy 119.38 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1589,7 +1600,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22 99.06 0)
+		(at 127 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1599,7 +1610,7 @@
 		(dnp no)
 		(uuid "08a3beea-7e95-528c-a2eb-a322b1ecd4c8")
 		(property "Reference" "#PWR081"
-			(at 109.22 99.06 0)
+			(at 127 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1610,7 +1621,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 102.87 0)
+			(at 127 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1620,7 +1631,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 99.06 0)
+			(at 127 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1631,7 +1642,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 109.22 99.06 0)
+			(at 127 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1642,7 +1653,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 99.06 0)
+			(at 127 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2529,8 +2540,8 @@
 		)
 	)
 	(symbol
-		(lib_id "NosHub:TLV62569DBVR")
-		(at 127 88.9 0)
+		(lib_id "Regulator_Switching:TLV62569DBV")
+		(at 127 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2540,7 +2551,7 @@
 		(dnp no)
 		(uuid "b20ae5f3-e735-59de-b5d2-a8f8e597c530")
 		(property "Reference" "U6"
-			(at 119.38 79.7 0)
+			(at 121.92 79.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2551,7 +2562,7 @@
 			)
 		)
 		(property "Value" "TLV62569DBVR"
-			(at 119.38 98.1 0)
+			(at 121.92 77.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

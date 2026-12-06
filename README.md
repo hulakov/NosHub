@@ -1,6 +1,6 @@
 # NosHub
 
-Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1`**, a 4-inch IPS touch display **`ER-TFT040-3`** (`480×480` RGB565 + `GT911` capacitive touch), and a **`PCF8574T`** 8-bit I²C GPIO expander.
+Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1U-N16R8`** (external U.FL antenna), a 4-inch IPS touch display **`ER-TFT040-3`** (`480×480` RGB565 + `GT911` capacitive touch), and a **`PCF8574T`** 8-bit I²C GPIO expander.
 
 KiCad 10 Hierarchical Schematics:
 - **Root sheet:** [`hardware/NosHub.kicad_sch`](hardware/NosHub.kicad_sch)
@@ -15,8 +15,8 @@ KiCad 10 Hierarchical Schematics:
 
 | Ref | Sheet | Part / Value | Package / Footprint | Description |
 | :--- | :---: | :--- | :--- | :--- |
-| `U1` | Root | `ESP32-S3-WROOM-1` *(`N16R8` rec.)* | `PCM_Espressif:ESP32-S3-WROOM-1` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
-| `U2` | Root | `VEML7700` | `NosSense:VEML7700` | Digital ambient light sensor (`0x10`), mounted lens-up |
+| `U1` | Root | `ESP32-S3-WROOM-1U-N16R8` | `RF_Module:ESP32-S3-WROOM-1U` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, external U.FL antenna, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
+| `U2` | Root | `VEML7700-TR` | `NosSense:VEML7700` | Digital ambient light sensor (`0x10`), side-view (mounted at top PCB edge) |
 | `U3` | Root | `LM75A` | `SOIC-8_3.9x4.9mm_P1.27mm` | Onboard I²C digital temperature sensor (`0x48`, `A0=A1=A2=GND`) |
 | `U4` | Root | `PCF8574T` | `SOIC-16W_7.5x10.3mm_P1.27mm` | 8-bit I²C GPIO expander (`0x20`, `A0=A1=A2=GND`) |
 | `U5` | `MT9284` | `MT9284-28J` | `SOT-23-6` | 1.2 MHz constant-current boost WLED driver (`31.5 mA` @ `~15 V`, built-in `28 V` OVP, `104 mV` FB, direct PWM) |
@@ -125,10 +125,10 @@ KiCad 10 Hierarchical Schematics:
 
 ## 3. Firmware Pinout Reference
 
-### 3.1. `ESP32-S3-WROOM-1` (`U1`) Pin Allocation
+### 3.1. `ESP32-S3-WROOM-1U-N16R8` (`U1`) Pin Allocation
 
 > **Important notes for ESP-IDF / Arduino configuration:**
-> - **`GPIO35`, `GPIO36`, `GPIO37`** are used internally by the **8 MB Octal PSRAM** inside `ESP32-S3-WROOM-1-N16R8` — **never initialize or toggle them in firmware!**
+> - **`GPIO35`, `GPIO36`, `GPIO37`** are used internally by the **8 MB Octal PSRAM** inside `ESP32-S3-WROOM-1U-N16R8` — **never initialize or toggle them in firmware!**
 > - Native USB uses **`GPIO19` (`D-`)** and **`GPIO20` (`D+`)**. Enable `USB CDC On Boot` for serial logging over USB, since `U0TXD`/`U0RXD` (`IO43`/`IO44`) are dedicated to the `HLK-LD2410B` radar UART.
 
 | GPIO | Net Name | Connection / Firmware Role | Notes |

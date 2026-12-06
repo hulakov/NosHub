@@ -8138,15 +8138,6 @@
 		(uuid "b35f3f81-c806-4688-b8c7-e81d694a15c1")
 	)
 	(bus_entry
-		(at 181.61 106.68)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b902a586-a3e4-48fa-8e68-5de7a8d69516")
-	)
-	(bus_entry
 		(at 346.71 109.22)
 		(size 2.54 -2.54)
 		(stroke
@@ -9425,7 +9416,7 @@
 	)
 	(wire
 		(pts
-			(xy 383.54 55.88) (xy 363.22 55.88)
+			(xy 383.54 55.88) (xy 381 55.88)
 		)
 		(stroke
 			(width 0)
@@ -9925,7 +9916,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 106.68) (xy 181.61 106.68)
+			(xy 161.29 106.68) (xy 173.99 106.68)
 		)
 		(stroke
 			(width 0)
@@ -10455,13 +10446,33 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 68.58) (xy 69.85 68.58)
+			(xy 69.85 68.58) (xy 66.04 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "ef0cc9fd-67b8-4657-8deb-bf60645f47ee")
+	)
+	(wire
+		(pts
+			(xy 66.04 68.58) (xy 66.04 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c4e2d1a-6b8f-4c31-9e2a-5d7b8c1f0341")
+	)
+	(wire
+		(pts
+			(xy 66.04 73.66) (xy 63.5 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f8a1c3e-2d9b-4e72-a156-8c3d9e0b1725")
 	)
 	(wire
 		(pts
@@ -10803,16 +10814,6 @@
 		)
 		(uuid "36b7e13f-448a-406a-8626-ec44d44866a7")
 	)
-	(label "LCD_PCLK_R"
-		(at 368.3 55.88 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left top)
-		)
-		(uuid "37d5ed54-0d19-418d-a80f-dc2e06299b5f")
-	)
 	(label "DB14"
 		(at 180.34 99.06 180)
 		(effects
@@ -11024,7 +11025,7 @@
 		(uuid "db597305-b809-4218-b655-955eae202120")
 	)
 	(label "GPIO38"
-		(at 180.34 106.68 180)
+		(at 173.99 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12158,7 +12159,7 @@
 	)
 	(global_label "LCD_PCLK"
 		(shape input)
-		(at 64.77 68.58 180)
+		(at 55.88 73.66 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12168,7 +12169,7 @@
 		)
 		(uuid "b37d6a56-8934-40b2-9b09-3f6f60777db1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 64.77 68.58 0)
+			(at 55.88 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12539,7 +12540,7 @@
 	)
 	(global_label "LCD_PCLK"
 		(shape input)
-		(at 355.6 55.88 180)
+		(at 381 55.88 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12549,7 +12550,7 @@
 		)
 		(uuid "e1c8dca9-3300-41d1-b90d-1fb85d249a13")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 355.6 55.88 0)
+			(at 381 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13562,7 +13563,7 @@
 				)
 			)
 		)
-		(property "Value" "VEML7700"
+		(property "Value" "VEML7700-TR"
 			(at 197 175.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13594,7 +13595,7 @@
 				)
 			)
 		)
-		(property "Description" "Vishay VEML7700 ambient light sensor (mount lens-up on VEML7700-TOP, I2C 0x10)"
+		(property "Description" "Vishay VEML7700-TR ambient light sensor (side-view, I2C 0x10)"
 			(at 190.5 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -18025,7 +18026,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 359.41 55.88 90)
+		(at 59.69 73.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18035,7 +18036,7 @@
 		(dnp no)
 		(uuid "7e5da3e4-bd13-4db1-9ac2-05bcb6d686db")
 		(property "Reference" "R10"
-			(at 357.41 58.38 90)
+			(at 57.69 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18045,7 +18046,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 361.41 58.38 90)
+			(at 61.69 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18055,7 +18056,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 359.41 55.88 0)
+			(at 59.69 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18066,7 +18067,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 359.41 55.88 0)
+			(at 59.69 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18077,7 +18078,7 @@
 			)
 		)
 		(property "Description" "PCLK series damping resistor (22R-33R, place near ESP32)"
-			(at 359.41 55.88 0)
+			(at 59.69 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21323,7 +21324,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-S3-WROOM-1"
+		(property "Value" "ESP32-S3-WROOM-1U-N16R8"
 			(at 95.57 39.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21333,7 +21334,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Espressif:ESP32-S3-WROOM-1"
+		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1U"
 			(at 115.57 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -21355,7 +21356,7 @@
 				)
 			)
 		)
-		(property "Description" "ESP32-S3-WROOM-1 (N16R8 recommended)"
+		(property "Description" "ESP32-S3-WROOM-1U-N16R8 (16MB Flash, 8MB Octal PSRAM, U.FL antenna)"
 			(at 115.57 81.28 0)
 			(hide yes)
 			(show_name no)
