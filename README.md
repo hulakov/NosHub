@@ -63,8 +63,8 @@ KiCad 10 Hierarchical Schematics:
 | `C10`, `C11` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `J6` (`DATA2` / `HLK-LD2410B` radar) `+5V` bulk & HF decoupling |
 | `C12` | Root | `100 nF` | `0603` | `+3V3` HF decoupling on `J5` (`DATA1` / `I2S_MIC`) |
 | `C13` | Root | `10 nF` | `0603` | Hardware debounce & RF filter for external button `J7` (`BTN_BOOT`) |
-| `C14`, `C16` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | Display logic supply `VDD` decoupling (`J9` pin 5, `+3V3`) |
-| `C15`, `C17` | Root | `4.7 µF` (`0603`), `100 nF` (`0603`) | `0603` + `0603` | Touch controller supply `TP-VCL` decoupling (`J9` pin 39, `+3V3`) |
+| `C14`, `C16` | Root | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | Display logic supply `VDD` decoupling (`J9` pin 36, `+3V3`) |
+| `C15`, `C17` | Root | `4.7 µF` (`0603`), `100 nF` (`0603`) | `0603` + `0603` | Touch controller supply `TP-VCL` decoupling (`J9` pin 2, `+3V3`) |
 | `C18`, `C19` | `MT9284` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `MT9284` (`U5`) `+5V` input filter |
 | `C20`, `C21` | `MT9284` | `10 µF` (`50V 1206`), `100 nF` (`50V 0603`) | `1206` + `0603` | `MT9284` (`U5`) `CC_OUT+` boost output filter |
 | `C22`, `C23` | `TLV62569` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+5V` input bulk & HF bypass capacitors |
@@ -84,7 +84,7 @@ KiCad 10 Hierarchical Schematics:
 | **`J6`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
 | **`J7`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R9 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
 | **`J8`** | `DATA3` | **JST 1.25mm (PicoBlade) 3-pin SMD Horizontal** (`53261-0371`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO38` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
-| **`J9`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Standard ER-TFT040-3 40-pin FPC | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
+| **`J9`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Reversed ER-TFT040-3 40-pin FPC (`40..1` for bottom-contact cable folded to PCB back: `J9` pin 40 = Display pin 1, `J9` pin 1 = Display pin 40) | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
 | **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` |
 | **`JP2`** | `BOOT` | `SolderJumper-2` (`Open`) | `1: GND`, `2: BOOT_IO0` (`IO0`) | Tweezer service pads — forces `USB Download Boot` mode at power-up |
 | **`JP3`** | `5V_CC_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: CC_VIN_5V` | Isolates `MT9284` boost input from `+5V` bus for standalone bring-up |
@@ -137,38 +137,38 @@ KiCad 10 Hierarchical Schematics:
 | `IO1` | `GPIO1` | `J5 (DATA1)` pin 5 *(e.g. I2S `BCLK`)* | Direct ESP32 GPIO |
 | `IO2` | `GPIO2` | `J5 (DATA1)` pin 4 *(e.g. I2S `WS`)* | Direct ESP32 GPIO |
 | `IO3` | `GPIO3` | `J5 (DATA1)` pin 3 *(e.g. I2S `DIN`)* | Direct ESP32 GPIO |
-| `IO4` | `TP_INT` | `GT911` touch (`J9` pin 35) | Touch interrupt input (also sampled by `GT911` during `TP_RST` release to select I²C address) |
-| `IO5` | `DB17` | RGB565 **`R4`** (Red MSB, `J9` pin 33) | `data_gpio_nums[15]` |
-| `IO6` | `DB16` | RGB565 **`R3`** (`J9` pin 32) | `data_gpio_nums[14]` |
-| `IO7` | `DB15` | RGB565 **`R2`** (`J9` pin 31) | `data_gpio_nums[13]` |
-| `IO8` | `DB11` | RGB565 **`G5`** (Green MSB, `J9` pin 27) | `data_gpio_nums[10]` |
-| `IO9` | `DB9` | RGB565 **`G3`** (`J9` pin 25) | `data_gpio_nums[8]` |
-| `IO10` | `DB8` | RGB565 **`G2`** (`J9` pin 24) | `data_gpio_nums[7]` |
-| `IO11` | `DB7` | RGB565 **`G1`** (`J9` pin 23) | `data_gpio_nums[6]` |
-| `IO12` | `DB6` | RGB565 **`G0`** (Green LSB, `J9` pin 22) | `data_gpio_nums[5]` |
-| `IO13` | `DB5` | RGB565 **`B4`** (Blue MSB, `J9` pin 21) | `data_gpio_nums[4]` |
-| `IO14` | `DB4` | RGB565 **`B3`** (`J9` pin 20) | `data_gpio_nums[3]` |
+| `IO4` | `TP_INT` | `GT911` touch (`J9` pin 6) | Touch interrupt input (also sampled by `GT911` during `TP_RST` release to select I²C address) |
+| `IO5` | `DB17` | RGB565 **`R4`** (Red MSB, `J9` pin 8) | `data_gpio_nums[15]` |
+| `IO6` | `DB16` | RGB565 **`R3`** (`J9` pin 9) | `data_gpio_nums[14]` |
+| `IO7` | `DB15` | RGB565 **`R2`** (`J9` pin 10) | `data_gpio_nums[13]` |
+| `IO8` | `DB11` | RGB565 **`G5`** (Green MSB, `J9` pin 14) | `data_gpio_nums[10]` |
+| `IO9` | `DB9` | RGB565 **`G3`** (`J9` pin 16) | `data_gpio_nums[8]` |
+| `IO10` | `DB8` | RGB565 **`G2`** (`J9` pin 17) | `data_gpio_nums[7]` |
+| `IO11` | `DB7` | RGB565 **`G1`** (`J9` pin 18) | `data_gpio_nums[6]` |
+| `IO12` | `DB6` | RGB565 **`G0`** (Green LSB, `J9` pin 19) | `data_gpio_nums[5]` |
+| `IO13` | `DB5` | RGB565 **`B4`** (Blue MSB, `J9` pin 20) | `data_gpio_nums[4]` |
+| `IO14` | `DB4` | RGB565 **`B3`** (`J9` pin 21) | `data_gpio_nums[3]` |
 | `IO15` | `I2C_SCL` | System `I2C` SCL (`2.2k` pull-up `R5`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J3`, `J4` |
 | `IO16` | `I2C_SDA` | System `I2C` SDA (`2.2k` pull-up `R4`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J3`, `J4` |
-| `IO17` | `DB14` | RGB565 **`R1`** (`J9` pin 30) | `data_gpio_nums[12]` |
-| `IO18` | `DB13` | RGB565 **`R0`** (Red LSB, `J9` pin 29) | `data_gpio_nums[11]` |
+| `IO17` | `DB14` | RGB565 **`R1`** (`J9` pin 11) | `data_gpio_nums[12]` |
+| `IO18` | `DB13` | RGB565 **`R0`** (Red LSB, `J9` pin 12) | `data_gpio_nums[11]` |
 | `IO19` | `USB_D-` | `J1` USB-C `D-` | Native USB Serial/JTAG |
 | `IO20` | `USB_D+` | `J1` USB-C `D+` | Native USB Serial/JTAG |
-| `IO21` | `DB3` | RGB565 **`B2`** (`J9` pin 19) | `data_gpio_nums[2]` |
+| `IO21` | `DB3` | RGB565 **`B2`** (`J9` pin 22) | `data_gpio_nums[2]` |
 | `IO35..37` | *NC* | *Internal Octal PSRAM bus* | **Do not use!** |
 | `IO38` | `GPIO38` | `J8 (DATA3)` pin 3 | Fast direct GPIO (non-strapping; optional `R8` DNP pad) |
-| `IO39` | `LCD_HS` | RGB `HSYNC` (`J9` pin 15) | Horizontal sync |
-| `IO40` | `LCD_VS` | RGB `VSYNC` (`J9` pin 14) | Vertical sync |
-| `IO41` | `LCD_DE` | RGB `DE` (`J9` pin 13) | Data Enable |
-| `IO42` | `LCD_PCLK` | RGB `PCLK` via `R10 (22 Ω)` (`J9` pin 12) | Pixel clock |
+| `IO39` | `LCD_HS` | RGB `HSYNC` (`J9` pin 26) | Horizontal sync |
+| `IO40` | `LCD_VS` | RGB `VSYNC` (`J9` pin 27) | Vertical sync |
+| `IO41` | `LCD_DE` | RGB `DE` (`J9` pin 28) | Data Enable |
+| `IO42` | `LCD_PCLK` | RGB `PCLK` via `R10 (22 Ω)` (`J9` pin 29) | Pixel clock |
 | `IO43` | `TX` | `J6 (DATA2)` pin 3 *(e.g. Radar UART `RX`)* | Direct ESP32 GPIO / `U0TXD` |
 | `IO44` | `RX` | `J6 (DATA2)` pin 2 *(e.g. Radar UART `TX`)* | Direct ESP32 GPIO / `U0RXD` |
 | `IO45` | `BL_PWM` | `MT9284` sheet `BL_PWM` (`EN` pin) | Active `HIGH` / PWM `20 kHz – 1 MHz` (`LOW` = OFF at boot via `10k` `R11`) |
-| `IO46` | `DB10` | RGB565 **`G4`** (`J9` pin 26) | `data_gpio_nums[9]` *(strapping input, internal WPD; safe on High-Z ST7701S input)* |
-| `IO47` | `DB2` | RGB565 **`B1`** (`J9` pin 18) | `data_gpio_nums[1]` |
-| `IO48` | `DB1` | RGB565 **`B0`** (Blue LSB, `J9` pin 17) | `data_gpio_nums[0]` |
+| `IO46` | `DB10` | RGB565 **`G4`** (`J9` pin 15) | `data_gpio_nums[9]` *(strapping input, internal WPD; safe on High-Z ST7701S input)* |
+| `IO47` | `DB2` | RGB565 **`B1`** (`J9` pin 23) | `data_gpio_nums[1]` |
+| `IO48` | `DB1` | RGB565 **`B0`** (Blue LSB, `J9` pin 24) | `data_gpio_nums[0]` |
 
-*(Display 18-bit LSB lines `DB0` (`J9` pin 16) and `DB12` (`J9` pin 28) are tied directly to `GND` on the PCB for clean 16-bit RGB565 operation).*
+*(Display 18-bit LSB lines `DB0` (`J9` pin 25) and `DB12` (`J9` pin 13) are tied directly to `GND` on the PCB for clean 16-bit RGB565 operation).*
 
 ---
 

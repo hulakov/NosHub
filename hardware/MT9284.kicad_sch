@@ -1394,6 +1394,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "DESIGN NOTES - MT9284-28J (U5, 1.2MHz CC Boost WLED Driver):\n  Vfb  = 104 mV (0.104 V typ)\n  Iled = Vfb / R12\n       = 0.104 V / 3.3 R = 31.5 mA  (alt: 3.6 R -> 28.9 mA)\n  P_R12 = Iled^2 * R12 = 3.3 mW (0603 safe)\n\n  Load (ER-TFT040-3): 5S2P WLEDs, Vf = 15V typ (16V max), If = 30-40 mA\n  OVP (Pin 5 OV): 28 V built-in -> D2 (SS14, 40V) has >12V margin\n  Dimming (Pin 4 EN / BL_PWM): direct PWM 20 kHz - 1 MHz (R11 10k pull-down)"
+		(exclude_from_sim no)
+		(at 38.1 142.24 0)
+		(effects
+			(font
+				(face "Courier New")
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "92840000-1111-4000-8000-000000000001")
+	)
 	(junction
 		(at 83.82 76.2)
 		(diameter 0)
@@ -2719,7 +2731,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "kicad-embed://MT9284.pdf"
 			(at 127 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -3633,18 +3645,6 @@
 				)
 			)
 		)
-	)
-	(text "DESIGN NOTES - MT9284-28J (U5, 1.2MHz CC Boost WLED Driver):\n  Vfb  = 104 mV (0.104 V typ)\n  Iled = Vfb / R12\n       = 0.104 V / 3.3 R = 31.5 mA  (alt: 3.6 R -> 28.9 mA)\n  P_R12 = Iled^2 * R12 = 3.3 mW (0603 safe)\n\n  Load (ER-TFT040-3): 5S2P WLEDs, Vf = 15V typ (16V max), If = 30-40 mA\n  OVP (Pin 5 OV): 28 V built-in -> D2 (SS14, 40V) has >12V margin\n  Dimming (Pin 4 EN / BL_PWM): direct PWM 20 kHz - 1 MHz (R11 10k pull-down)"
-		(exclude_from_sim no)
-		(at 38.1 142.24 0)
-		(effects
-			(font
-				(face "Courier New")
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "92840000-1111-4000-8000-000000000001")
 	)
 	(sheet_instances
 		(path "/"
