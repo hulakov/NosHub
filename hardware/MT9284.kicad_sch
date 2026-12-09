@@ -2005,7 +2005,7 @@
 				)
 			)
 		)
-		(property "Value" "CC_VIN_5V"
+		(property "Value" "CC_5V"
 			(at 63.5 64.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2470,7 +2470,7 @@
 				)
 			)
 		)
-		(property "Value" "CC_OUT-"
+		(property "Value" "CC-"
 			(at 200.66 103.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3435,7 +3435,7 @@
 				)
 			)
 		)
-		(property "Value" "CC_OUT+"
+		(property "Value" "CC+"
 			(at 200.66 52.22 0)
 			(show_name no)
 			(do_not_autoplace no)
