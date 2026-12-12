@@ -93,7 +93,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | Ref | Schematic Label | Connector Type / Footprint | Pinout | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **`J1`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Reversed ER-TFT040-3 40-pin FPC (`40..1` for bottom-contact cable folded to PCB back: `J1` pin 40 = Display pin 1, `J1` pin 1 = Display pin 40) | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
-| **`J2`** | `PWR_5V` | **JST PH 2.0mm 2-pin SMD Horizontal** (`S2B-PH-SM4-TB`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
+| **`J2`** | `PWR_5V` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
 | **`J3`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R3 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
 | **`J4`** | `DATA1` *(I2S_MIC)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
 | **`J5`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |

@@ -6,7 +6,7 @@
 
 Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1U-N16R8`** and a 4-inch **`480×480` IPS capacitive touch display (`ER-TFT040-3`)**.
 
-Designed as a compact 2-layer carrier PCB (`74 × 75.5 mm`) with onboard power conversion, ambient light & PCB temperature sensing, dual external I²C expansion ports (for sensors and an external UPS/BMS controller), and modular PicoBlade headers for mmWave presence radar, I²S microphone, and external peripherals.
+Designed as a compact 2-layer carrier PCB (`74.5 × 76.5 mm`) with onboard power conversion, ambient light & PCB temperature sensing, dual external I²C expansion ports (for sensors and an external UPS/BMS controller), and modular PicoBlade headers for mmWave presence radar, I²S microphone, and external peripherals.
 
 <p align="center">
   <img src="docs/pcb_top.png" alt="NosHub PCB Top View" width="560">
@@ -18,7 +18,7 @@ Designed as a compact 2-layer carrier PCB (`74 × 75.5 mm`) with onboard power c
 
 - **MCU:** `ESP32-S3-WROOM-1U-N16R8` (16 MB Flash, 8 MB Octal PSRAM, Wi-Fi/BLE, external `U.FL` antenna, native USB Serial/JTAG over USB-C)
 - **Display & Touch:** 4" `ER-TFT040-3` (`ST7701S` RGB + `GT911` capacitive touch) over `40-pin 0.5 mm` FPC with I²C GPIO expander for panel init/reset
-- **Power Stage:** Dual `5 V` input (`JST PH` via low-loss P-MOSFET switchover or `USB-C` via Schottky diode), `3.3 V / 2 A` synchronous buck converter (`TLV62569DBVR`), and constant-current WLED backlight boost driver (`MT9284-28J`) with PWM dimming
+- **Power Stage:** Dual `5 V` input (`JST 1.25 mm (PicoBlade)` via low-loss P-MOSFET switchover or `USB-C` via Schottky diode), `3.3 V / 2 A` synchronous buck converter (`TLV62569DBVR`), and constant-current WLED backlight boost driver (`MT9284-28J`) with PWM dimming
 - **Onboard Sensors:** `VEML7700-TR` side-view ambient light sensor and `LM75A` PCB temperature sensor
 - **Expansion (`JST PicoBlade 1.25 mm`):** Dual external I²C ports, peripheral headers for mmWave presence radar, I²S microphone, fast GPIO expansion, and external boot/user button
 

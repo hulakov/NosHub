@@ -15973,7 +15973,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal"
 			(at 97.79 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -15995,7 +15995,7 @@
 				)
 			)
 		)
-		(property "Description" "Main 5V DC input (JST PH 2.0mm Horizontal SMD: 1:+5V_EXT, 2:GND)"
+		(property "Description" "Main 5V DC input (JST 1.25mm PicoBlade Horizontal SMD: 1:+5V_EXT, 2:GND)"
 			(at 97.79 165.1 0)
 			(hide yes)
 			(show_name no)
