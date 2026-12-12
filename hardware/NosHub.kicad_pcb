@@ -18049,7 +18049,7 @@
 			(uuid "0f3db67c-4ebe-43d6-a7c5-641d2d02e90a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../NosLib/NosSense.3dshapes/VEML7700-TR.wrl"
+		(model "${NOSLIB_DIR}/NosSense.3dshapes/VEML7700-TR.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
