@@ -4261,148 +4261,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:NetTie_2"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "NT"
-				(at 0 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "NetTie_2"
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Net tie, 2 pins"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "net tie short"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Net*Tie*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "NetTie_2_0_1"
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "NetTie_2_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -7725,12 +7583,6 @@
 		(uuid "359d834d-685a-4e39-84a9-a751563c09af")
 	)
 	(junction
-		(at 344.17 196.85)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "366b25a0-b434-4d99-81d5-399869571438")
-	)
-	(junction
 		(at 55.88 247.65)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7795,12 +7647,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "76c5632d-ac92-41fd-b052-6de377518d42")
-	)
-	(junction
-		(at 336.55 196.85)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7af1e839-fa41-4804-b85a-2d9efffd4e62")
 	)
 	(junction
 		(at 280.67 198.12)
@@ -8436,16 +8282,6 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 190.5) (xy 261.62 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0f4d30ec-16b3-484a-bd7c-c3d46f3e1ea7")
-	)
-	(wire
-		(pts
 			(xy 255.27 49.53) (xy 270.51 49.53)
 		)
 		(stroke
@@ -8463,16 +8299,6 @@
 			(type default)
 		)
 		(uuid "12fe38ff-3831-4361-b37d-4486f9da490b")
-	)
-	(wire
-		(pts
-			(xy 259.08 173.99) (xy 261.62 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1368374a-c0dd-435e-874d-ad32ee6702e2")
 	)
 	(wire
 		(pts
@@ -8636,7 +8462,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 184.15) (xy 125.73 184.15)
+			(xy 121.92 184.15) (xy 134.62 184.15)
 		)
 		(stroke
 			(width 0)
@@ -8746,7 +8572,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 196.85) (xy 344.17 196.85)
+			(xy 340.36 196.85) (xy 354.33 196.85)
 		)
 		(stroke
 			(width 0)
@@ -9003,16 +8829,6 @@
 			(type default)
 		)
 		(uuid "5ee710c0-2d97-4a50-af06-55100ea3e9aa")
-	)
-	(wire
-		(pts
-			(xy 259.08 170.18) (xy 261.62 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f1b3aee-b1e4-42ef-881a-2ae9791fd8fd")
 	)
 	(wire
 		(pts
@@ -9586,16 +9402,6 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 184.15) (xy 134.62 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93942872-9b7c-45f6-90f8-41d278a2bee8")
-	)
-	(wire
-		(pts
 			(xy 383.54 35.56) (xy 378.46 35.56)
 		)
 		(stroke
@@ -9846,16 +9652,6 @@
 	)
 	(wire
 		(pts
-			(xy 336.55 196.85) (xy 336.55 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac3d87b2-89d8-40c3-8d0b-51c3a43d9ec1")
-	)
-	(wire
-		(pts
 			(xy 383.54 116.84) (xy 381 116.84)
 		)
 		(stroke
@@ -9936,16 +9732,6 @@
 	)
 	(wire
 		(pts
-			(xy 344.17 196.85) (xy 344.17 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "baa6fe26-2b59-453f-9846-7492bbeb3134")
-	)
-	(wire
-		(pts
 			(xy 246.38 231.14) (xy 240.03 231.14)
 		)
 		(stroke
@@ -9973,16 +9759,6 @@
 			(type default)
 		)
 		(uuid "be8efaa7-cec5-4c74-a5f1-c22bef197874")
-	)
-	(wire
-		(pts
-			(xy 259.08 166.37) (xy 261.62 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bfff3192-bf02-448b-a1f3-467a82aa8910")
 	)
 	(wire
 		(pts
@@ -10406,16 +10182,6 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 196.85) (xy 344.17 196.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8d48f35-808d-4f7e-bc8f-7ca369c14af2")
-	)
-	(wire
-		(pts
 			(xy 300.99 190.5) (xy 289.56 190.5)
 		)
 		(stroke
@@ -10536,6 +10302,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 166.37) (xy 261.62 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4b51bd3-2857-4871-9aa5-63ca5e7ed93b")
+	)
+	(wire
+		(pts
 			(xy 149.86 165.1) (xy 149.86 166.37)
 		)
 		(stroke
@@ -10583,16 +10359,6 @@
 			(type default)
 		)
 		(uuid "f6de65d6-1b06-4a53-a553-1c76c85bc287")
-	)
-	(wire
-		(pts
-			(xy 259.08 193.04) (xy 261.62 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6ee25a9-a061-4dc2-94f2-c1739186f505")
 	)
 	(wire
 		(pts
@@ -10875,7 +10641,7 @@
 		(uuid "424368c2-0508-4db3-aa66-5242029411b9")
 	)
 	(label "GPIO38"
-		(at 332.74 196.85 180)
+		(at 340.36 196.85 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10913,16 +10679,6 @@
 			(justify left bottom)
 		)
 		(uuid "56b64621-8073-41b1-b665-9dd0dc175ecf")
-	)
-	(label "USB_VBUS_SENSE"
-		(at 135.89 184.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7e8e0855-bd80-4b79-893e-13c0c10d40f4")
 	)
 	(label "DB16"
 		(at 351.79 106.68 0)
@@ -11794,29 +11550,6 @@
 			)
 		)
 	)
-	(global_label "GPIO3"
-		(shape input)
-		(at 261.62 166.37 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7f02d39e-b8e2-4000-9237-615dd42912f6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.62 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "I2C_SDA"
 		(shape input)
 		(at 266.7 260.35 180)
@@ -12030,30 +11763,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "TX"
-		(shape input)
-		(at 261.62 193.04 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9e55007c-f593-4d9b-a82b-54dff726231d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.048 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -12346,29 +12055,6 @@
 	)
 	(global_label "GPIO2"
 		(shape input)
-		(at 261.62 170.18 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "be83f8be-67d9-4662-953e-c28c2dcc0aec")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.62 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GPIO2"
-		(shape input)
 		(at 298.45 171.45 180)
 		(fields_autoplaced yes)
 		(effects
@@ -12439,53 +12125,6 @@
 			)
 		)
 	)
-	(global_label "RX"
-		(shape input)
-		(at 261.62 190.5 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d1dc1c7a-700d-49f1-b92a-0746b7cf7523")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.3504 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "GPIO1"
-		(shape input)
-		(at 261.62 173.99 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d1efe384-69da-49bf-87fd-d89f2be9ab0e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.62 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "PWR_USB_VBUS"
 		(shape input)
 		(at 121.92 184.15 180)
@@ -12531,6 +12170,29 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "TP_INT"
+		(shape input)
+		(at 261.62 166.37 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "db409b47-4b5f-4625-8ac0-51690635fdf4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 261.62 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
@@ -14995,82 +14657,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 336.55 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "41fc7981-d2da-4437-bbdb-d28b6247bb24")
-		(property "Reference" "TP10"
-			(at 336.55 184.658 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GPIO38"
-			(at 336.55 186.358 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 336.55 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 336.55 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Direct ESP32 IO46 (DATA1) test pad"
-			(at 336.55 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "acaf6df6-1aaa-49f6-9df5-02417e17848e")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 176.53 236.22 0)
 		(unit 1)
@@ -15537,85 +15123,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 344.17 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "493c18b5-11ac-4864-93bd-fbf4fd5e194e")
-		(property "Reference" "R8"
-			(at 347.67 202.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 347.67 204.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 344.17 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 344.17 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Keeps ESP32 IO46=0 during USB Download Boot"
-			(at 344.17 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e04e730-6e97-41e0-8f48-8712d655b20f")
-		)
-		(pin "2"
-			(uuid "fa177142-5291-4945-a77b-924370cc6b6d")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -17660,82 +17167,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 259.08 166.37 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79574521-2c6c-446b-8f68-edcaccf9bd69")
-		(property "Reference" "TP5"
-			(at 252.22 166.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GPIO3"
-			(at 245.5 166.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 259.08 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 259.08 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "I2S microphone DIN test pad"
-			(at 259.08 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ba5c11ba-8cb2-43a8-9cb6-ecd682728a29")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 336.55 176.53 0)
 		(unit 1)
@@ -18899,83 +18330,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "#PWR052")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 344.17 207.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "96c3aa3e-381b-41cd-973c-c1db26d705f9")
-		(property "Reference" "#PWR057"
-			(at 344.17 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 344.17 210.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 344.17 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 344.17 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 344.17 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "543af353-15d3-4cbc-a3d2-72f56088e4a1")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -20503,86 +19857,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 128.27 184.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c1436331-96d0-4f1c-8ae8-bdd574764463")
-		(property "Reference" "NT1"
-			(at 128.27 182.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 128.27 186.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 132.08 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 132.08 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Splits PWR_USB_VBUS (Power) from USB_VBUS_SENSE (signal to Q2 gate)"
-			(at 132.08 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "89a1d74f-6423-4112-a5d5-ea592852744f")
-		)
-		(pin "2"
-			(uuid "50eda5ad-1fb2-406b-ba90-57129c0bef81")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "NT1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 38.1 270.51 0)
 		(unit 1)
@@ -21126,6 +20400,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 259.08 166.37 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9f7053d-83be-4e2a-913b-d2fd75dda0e2")
+		(property "Reference" "TP18"
+			(at 252.22 166.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "TP_INT"
+			(at 245.5 166.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
+			(at 259.08 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 259.08 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GT911 touch interrupt test pad"
+			(at 259.08 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8ef93ea-7da9-4c78-ba63-0110dcf3a9fd")
+		)
+		(instances
+			(project "NosHub"
+				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
+					(reference "TP18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x40_MountingPin")
 		(at 388.62 78.74 0)
 		(mirror x)
@@ -21353,7 +20703,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1U"
+		(property "Footprint" "PCM_Espressif:ESP32-S3-WROOM-1U"
 			(at 115.57 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -21513,158 +20863,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 259.08 173.99 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cf61c79a-83f8-4de5-9bd2-ff9ea70dec44")
-		(property "Reference" "TP7"
-			(at 252.22 173.99 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GPIO1"
-			(at 245.5 173.99 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 259.08 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 259.08 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "I2S microphone BCLK test pad"
-			(at 259.08 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "17cbd32f-bcef-4f45-8199-df9da6d73875")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 259.08 190.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d3257d51-9ca4-4fff-a5d5-a3c80e5ba896")
-		(property "Reference" "TP8"
-			(at 252.22 190.5 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "RX"
-			(at 246.8 190.5 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 259.08 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 259.08 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Radar UART RX (ESP32 IO44) test pad"
-			(at 259.08 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dc6ceef6-2cce-426b-93ad-5f380c144ba2")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -22144,82 +21342,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 259.08 193.04 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dfa82500-b2dc-49e4-b15f-5e6a02bf3bd7")
-		(property "Reference" "TP9"
-			(at 252.22 193.04 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "TX"
-			(at 246.8 193.04 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 259.08 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 259.08 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Radar UART TX (ESP32 IO43) test pad"
-			(at 259.08 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2f4d9e49-4cbb-4dae-a74b-e9f6b026d5fc")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP9")
 					(unit 1)
 				)
 			)
@@ -22737,82 +21859,6 @@
 			(project "NosHub"
 				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
 					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 259.08 170.18 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f8770c15-e8f8-4424-a521-979d1da9f947")
-		(property "Reference" "TP6"
-			(at 252.22 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "GPIO2"
-			(at 245.5 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
-			(at 259.08 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 259.08 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "I2S microphone WS/LRCLK test pad"
-			(at 259.08 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "41e1a977-b283-45c6-8398-bb462a5a618a")
-		)
-		(instances
-			(project "NosHub"
-				(path "/7dd15d6a-7fe2-4645-ac0a-2c7162875668"
-					(reference "TP6")
 					(unit 1)
 				)
 			)

@@ -1,2 +1,7 @@
 /hardware/NosHub-backups/
 ~*.kicad_pro.lck
+~*.kicad_pcb.lck
+~*.kicad_sch.lck
+/hardware/production
+_autosave-*.kicad_sch
+_autosave-*.kicad_pcb

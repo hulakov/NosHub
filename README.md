@@ -15,7 +15,7 @@ KiCad 10 Hierarchical Schematics:
 
 | Ref | Sheet | Part / Value | Package / Footprint | Description |
 | :--- | :---: | :--- | :--- | :--- |
-| `U1` | Root | `ESP32-S3-WROOM-1U-N16R8` | `RF_Module:ESP32-S3-WROOM-1U` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, external U.FL antenna, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
+| `U1` | Root | `ESP32-S3-WROOM-1U-N16R8` | `PCM_Espressif:ESP32-S3-WROOM-1U` | Main MCU (16 MB Flash, 8 MB Octal PSRAM, external U.FL antenna, Wi-Fi/BLE, RGB LCD DMA, USB, I²S) |
 | `U2` | Root | `VEML7700-TR` | `NosSense:VEML7700` | Digital ambient light sensor (`0x10`), side-view (mounted at top PCB edge) |
 | `U3` | Root | `LM75A` | `SOIC-8_3.9x4.9mm_P1.27mm` | Onboard I²C digital temperature sensor (`0x48`, `A0=A1=A2=GND`) |
 | `U4` | Root | `PCF8574T` | `SOIC-16W_7.5x10.3mm_P1.27mm` | 8-bit I²C GPIO expander (`0x20`, `A0=A1=A2=GND`) |
@@ -41,7 +41,6 @@ KiCad 10 Hierarchical Schematics:
 | `R4`, `R5` | Root | `2.2 kΩ` | `0603` | `I2C_SDA` (`R4`) and `I2C_SCL` (`R5`) pull-up resistors to `+3V3` |
 | `R6` | Root | `10 kΩ` | `0603` | `Q1` (`IRLML6401`) gate pull-down to `GND` (enables `PWR_5V` when `USB_VBUS` is absent) |
 | `R7` | Root | `10 kΩ` | `0603` | External button / `BOOT_IO0` (`ESP32 IO0`) pull-up to `+3V3` |
-| `R8` | Root | `10 kΩ` *(DNP)* | `0603` | Optional pull-down to `GND` on `J8` (`GPIO38` / `DATA3`), leave unpopulated by default |
 | `R9` | Root | `220 Ω` | `0603` | Series ESD / damping resistor for external button input (`J7`) |
 | `R10` | Root | `22 Ω` | `0603` | Series damping resistor on `LCD_PCLK` (`IO42`, place close to `U1`) |
 | `R11` | `MT9284` | `10 kΩ` | `0603` | `BL_PWM` (`IO45`) / `MT9284 EN` pull-down to `GND` (keeps backlight OFF at boot & `VDD_SPI = 3.3V`) |
@@ -92,18 +91,15 @@ KiCad 10 Hierarchical Schematics:
 | **`JP5`** | `CC_OUT-_ISO` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT-` (shunt), `2: CC_OUT-` (load) | Isolates `MT9284` current-sense return from load (`J9`) |
 | **`JP6`** | `5V_3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: +5V`, `2: U6 VIN` | Isolates `TLV62569` buck input from `+5V` bus for standalone bring-up |
 | **`JP7`** | `3V3_ISO` (`TLV62569`) | `SolderJumper-2` (`Open`) | `1: U6 VOUT`, `2: +3V3` | Isolates `TLV62569` `+3V3` output from main board until verified |
-| **`NT1`** | `NetTie_2` | `NetTie-2_SMD_Pad0.5mm` | `PWR_USB_VBUS ↔ USB_VBUS_SENSE` | Single-point netclass tie (`Power` → `Q1` gate sense) |
 
 ### Debug & Bring-Up Test Pads (`NosInputOutput:TestPoint_Pad_1.0x1.0mm`)
 
-- **Root sheet (`TP1`–`TP10`):**
+- **Root sheet (`TP1`–`TP4`, `TP14`, `TP17`–`TP18`):**
   - I²C (`R4`/`R5`): `TP1` (`I2C_SCL`), `TP2` (`I2C_SDA`)
-  - Power: `TP3` (`GND`), `TP4` (`+5V`)
-  - `DATA1` (`J5`): `TP5` (`GPIO3`), `TP6` (`GPIO2`), `TP7` (`GPIO1`)
-  - `DATA2` (`J6`): `TP8` (`RX`), `TP9` (`TX`)
-  - `DATA3` (`J8`): `TP10` (`GPIO38`)
-- **`MT9284` (CC Boost, `TP11`–`TP13`):** `TP11` (`CC_VIN_5V`), `TP12` (`CC_OUT+`), `TP13` (`CC_OUT-`) — converter side of `JP3`/`JP4`/`JP5`.
-- **`TLV62569` (3.3V Buck, `TP14`):** `TP14` (`+3V3`) — converter side of `JP7`.
+  - Power: `TP3` (`GND`), `TP4` (`+5V`), `TP14` (`+3V3`), `TP17` (`VBUS` / `PWR_USB_VBUS`)
+  - Touch: `TP18` (`TP_INT`)
+- **`MT9284` (CC Boost, `TP11`–`TP13`, `TP19`–`TP20`):** `TP11` (`CC_5V`), `TP12` (`CC+`), `TP13` (`CC-`), `TP19` (`CC_GND` local `GND`), `TP20` (`BL_PWM` `EN`/PWM input)
+- **`TLV62569` (3.3V Buck, `TP15`–`TP16`, `TP21`):** `TP15` (`TLV_5V`), `TP16` (`TLV_3V`), `TP21` (`TLV_GND` local `GND`)
 
 ### Power Converter Design Notes
 
@@ -156,7 +152,7 @@ KiCad 10 Hierarchical Schematics:
 | `IO20` | `USB_D+` | `J1` USB-C `D+` | Native USB Serial/JTAG |
 | `IO21` | `DB3` | RGB565 **`B2`** (`J9` pin 22) | `data_gpio_nums[2]` |
 | `IO35..37` | *NC* | *Internal Octal PSRAM bus* | **Do not use!** |
-| `IO38` | `GPIO38` | `J8 (DATA3)` pin 3 | Fast direct GPIO (non-strapping; optional `R8` DNP pad) |
+| `IO38` | `GPIO38` | `J8 (DATA3)` pin 3 | Fast direct GPIO (non-strapping) |
 | `IO39` | `LCD_HS` | RGB `HSYNC` (`J9` pin 26) | Horizontal sync |
 | `IO40` | `LCD_VS` | RGB `VSYNC` (`J9` pin 27) | Vertical sync |
 | `IO41` | `LCD_DE` | RGB `DE` (`J9` pin 28) | Data Enable |
