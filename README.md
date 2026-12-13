@@ -6,7 +6,7 @@
 
 Universal wall/desk smart-home control and UPS monitoring panel built around **`ESP32-S3-WROOM-1U-N16R8`** and a 4-inch **`480×480` IPS capacitive touch display (`ER-TFT040-3`)**.
 
-Designed as a compact 2-layer carrier PCB (`74.5 × 76.5 mm`) with onboard power conversion, ambient light & PCB temperature sensing, dual external I²C expansion ports (for sensors and an external UPS/BMS controller), and modular PicoBlade headers for mmWave presence radar, I²S microphone, and external peripherals.
+Designed as a compact 2-layer carrier PCB (`74.5 × 76.5 mm`) with onboard power conversion, ambient light & PCB temperature sensing, dual external I²C expansion ports (`I2C_EXT`), a `5 V` `UART` header (`HLK-LD2410B` mmWave radar), and dual `I2S` PicoBlade headers (`I2S1_3V3` / `I2S2_5V`) for full-duplex audio (`INMP441` + `MAX98357A`) or PWM fan/peripheral control.
 
 <p align="center">
   <img src="docs/pcb_top.png" alt="NosHub PCB Top View" width="560">
@@ -20,7 +20,7 @@ Designed as a compact 2-layer carrier PCB (`74.5 × 76.5 mm`) with onboard power
 - **Display & Touch:** 4" `ER-TFT040-3` (`ST7701S` RGB + `GT911` capacitive touch) over `40-pin 0.5 mm` FPC with I²C GPIO expander for panel init/reset
 - **Power Stage:** Dual `5 V` input (`JST 1.25 mm (PicoBlade)` via low-loss P-MOSFET switchover or `USB-C` via Schottky diode), `3.3 V / 2 A` synchronous buck converter (`TLV62569DBVR`), and constant-current WLED backlight boost driver (`MT9284-28J`) with PWM dimming
 - **Onboard Sensors:** `VEML7700-TR` side-view ambient light sensor and `LM75A` PCB temperature sensor
-- **Expansion (`JST PicoBlade 1.25 mm`):** Dual external I²C ports, peripheral headers for mmWave presence radar, I²S microphone, fast GPIO expansion, and external boot/user button
+- **Expansion (`JST PicoBlade 1.25 mm`):** Dual external `I2C_EXT` ports, `5 V` `UART` header (mmWave radar / Modbus), `I2S1_3V3` (I²S MEMS microphone / encoder), `I2S2_5V` (shared-clock `I2S` speaker amp `MAX98357A` / hardware PWM fan), and external `BTN_BOOT` button
 
 ---
 

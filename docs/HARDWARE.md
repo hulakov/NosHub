@@ -85,6 +85,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | `C22` | `TLV62569` | `10 pF` (`50V`) | `0603` | `TLV62569` (`U6`) feedforward capacitor (`Cff`) across `R12` for fast Wi-Fi transient response |
 | `C23`, `C24` | `TLV62569` | `22 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+3V3` output bulk & HF bypass capacitors |
 | `C25`, `C26` | `TLV62569` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+5V` input bulk & HF bypass capacitors |
+| `C27` | Root | `100 nF` | `0603` | `+5V` HF decoupling on `J6` (`I2S2_5V`) |
 
 ---
 
@@ -95,9 +96,9 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | **`J1`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Reversed ER-TFT040-3 40-pin FPC (`40..1` for bottom-contact cable folded to PCB back: `J1` pin 40 = Display pin 1, `J1` pin 1 = Display pin 40) | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
 | **`J2`** | `PWR_5V` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
 | **`J3`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R3 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
-| **`J4`** | `DATA1` *(I2S_MIC)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | General-purpose 3× ESP32 GPIO (e.g., digital `I2S` MEMS microphone `INMP441` / `ICS-43434`) |
-| **`J5`** | `DATA2` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | General-purpose 2× ESP32 UART/GPIO + 1× `PCF8574T` I/O + `+5V` (e.g., `HLK-LD2410B` mmWave radar) |
-| **`J6`** | `DATA3` | **JST 1.25mm (PicoBlade) 3-pin SMD Horizontal** (`53261-0371`) | `1: GND`<br>`2: +3V3`<br>`3: GPIO38` | Fast direct ESP32 GPIO: `1-Wire` (`DS18B20`), hardware PWM fan control, `WS2812` LEDs, `UART`, or `I2S_DOUT` |
+| **`J4`** | `I2S1_3V3` *(INMP441)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | `3.3 V` I²S input / 3× ESP32 GPIO (e.g., `INMP441` / `ICS-43434` MEMS microphone, or rotary encoder) |
+| **`J5`** | `UART` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | `5 V` UART + `PCF8574T` I/O (e.g., `HLK-LD2410B` mmWave radar, RS485/Modbus, or UART sensors) |
+| **`J6`** | `I2S2_5V` *(MAX98357A / PWM)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +5V`<br>`2: GND`<br>`3: GPIO38` *(I2S_DOUT / PWM)*<br>`4: GPIO2` *(I2S_WS, shared w/ `J4`)*<br>`5: GPIO1` *(I2S_BCLK, shared w/ `J4`)* | `5 V` I²S output (`MAX98357A` speaker amp, full-duplex `I2S0` w/ `J4`), hardware PWM fan (+ optional `TACH`), `WS2812`, or `1-Wire` |
 | **`J7`, `J9`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Horizontal** (`53261-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
 | **`J8`** | `USB-C` | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | USB 2.0 Type-C (`VBUS → D1 → +5V`, `D-`, `D+`, `CC1/CC2`) | Firmware flashing & debugging via native USB-JTAG/CDC + dev power |
 | **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` |
@@ -146,9 +147,9 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | GPIO | Net Name | Connection / Firmware Role | Notes |
 | :---: | :--- | :--- | :--- |
 | `IO0` | `BOOT_IO0` | `J3 (BTN_BOOT)` + `JP2 (BOOT)` service pads | User button (active `LOW`, `R2 10k` pull-up + `C10 10n`) & Download Boot strapping pin |
-| `IO1` | `GPIO1` | `J4 (DATA1)` pin 5 *(e.g. I2S `BCLK`)* | Direct ESP32 GPIO |
-| `IO2` | `GPIO2` | `J4 (DATA1)` pin 4 *(e.g. I2S `WS`)* | Direct ESP32 GPIO |
-| `IO3` | `GPIO3` | `J4 (DATA1)` pin 3 *(e.g. I2S `DIN`)* | Direct ESP32 GPIO |
+| `IO1` | `GPIO1` | `J4 (I2S1_3V3)` & `J6 (I2S2_5V)` pin 5 *(shared I²S `BCLK`)* | Direct ESP32 GPIO |
+| `IO2` | `GPIO2` | `J4 (I2S1_3V3)` & `J6 (I2S2_5V)` pin 4 *(shared I²S `WS`)* | Direct ESP32 GPIO |
+| `IO3` | `GPIO3` | `J4 (I2S1_3V3)` pin 3 *(e.g. I²S `DIN`)* | Direct ESP32 GPIO |
 | `IO4` | `TP_INT` | `GT911` touch (`J1` pin 6) | Touch interrupt input (also sampled by `GT911` during `TP_RST` release to select I²C address) |
 | `IO5` | `DB17` | RGB565 **`R4`** (Red MSB, `J1` pin 8) | `data_gpio_nums[15]` |
 | `IO6` | `DB16` | RGB565 **`R3`** (`J1` pin 9) | `data_gpio_nums[14]` |
@@ -168,13 +169,13 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | `IO20` | `USB_D+` | `J8` USB-C `D+` | Native USB Serial/JTAG |
 | `IO21` | `DB3` | RGB565 **`B2`** (`J1` pin 22) | `data_gpio_nums[2]` |
 | `IO35..37` | *NC* | *Internal Octal PSRAM bus* | **Do not use!** |
-| `IO38` | `GPIO38` | `J6 (DATA3)` pin 3 | Fast direct GPIO (non-strapping) |
+| `IO38` | `GPIO38` | `J6 (I2S2_5V)` pin 3 *(I²S `DOUT` / Fan `PWM`)* | Fast direct GPIO (non-strapping) |
 | `IO39` | `LCD_HS` | RGB `HSYNC` (`J1` pin 26) | Horizontal sync |
 | `IO40` | `LCD_VS` | RGB `VSYNC` (`J1` pin 27) | Vertical sync |
 | `IO41` | `LCD_DE` | RGB `DE` (`J1` pin 28) | Data Enable |
 | `IO42` | `LCD_PCLK` | RGB `PCLK` via `R1 (22 Ω)` (`J1` pin 29) | Pixel clock |
-| `IO43` | `TX` | `J5 (DATA2)` pin 3 *(e.g. Radar UART `RX`)* | Direct ESP32 GPIO / `U0TXD` |
-| `IO44` | `RX` | `J5 (DATA2)` pin 2 *(e.g. Radar UART `TX`)* | Direct ESP32 GPIO / `U0RXD` |
+| `IO43` | `TX` | `J5 (UART)` pin 3 *(e.g. Radar UART `RX`)* | Direct ESP32 GPIO / `U0TXD` |
+| `IO44` | `RX` | `J5 (UART)` pin 2 *(e.g. Radar UART `TX`)* | Direct ESP32 GPIO / `U0RXD` |
 | `IO45` | `BL_PWM` | `MT9284` sheet `BL_PWM` (`EN` pin) | Active `HIGH` / PWM `20 kHz – 1 MHz` (`LOW` = OFF at boot via `10k` `R10`) |
 | `IO46` | `DB10` | RGB565 **`G4`** (`J1` pin 15) | `data_gpio_nums[9]` *(strapping input, internal WPD; safe on High-Z ST7701S input)* |
 | `IO47` | `DB2` | RGB565 **`B1`** (`J1` pin 23) | `data_gpio_nums[1]` |
@@ -207,7 +208,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | **`P2`** | `6` | `LCD_SPI_SDA` | Output | `ST7701S` init Serial Data (MOSI) |
 | **`P3`** | `7` | `LCD_RST` | Output | `ST7701S` hardware reset (active `LOW`) |
 | **`P4`** | `9` | `TP_RST` | Output | `GT911` touch hardware reset (active `LOW`) |
-| **`P5`** | `10` | `EXP_P5` | Input / Output | `J5 (DATA2)` pin 1 (e.g., `HLK-LD2410B` `OUT` or general-purpose I/O) |
+| **`P5`** | `10` | `EXP_P5` | Input / Output | `J5 (UART)` pin 1 (e.g., `HLK-LD2410B` `OUT` or general-purpose I/O) |
 | **`P6`** | `11` | `LED_STAT` | Output (Active `LOW`) | Debug status LED (`D5` + `R16 1k` to `+3V3`; `0` = ON, `1` = OFF at boot) |
 | **`P7`** | `12` | `LED_ERR` | Output (Active `LOW`) | Debug error/aux LED (`D6` + `R17 1k` to `+3V3`; `0` = ON, `1` = OFF at boot) |
 
@@ -234,15 +235,16 @@ Display Documentation & Assets (`ER-TFT040-3`):
 // --- User Button / Boot Pin (J3: BTN_BOOT, active LOW) ---
 #define PIN_BTN_USER        0      // GPIO0 (BOOT_IO0)
 
-// --- Fast Direct Expansion (J6: DATA3) ---
-#define PIN_DATA3           38
+// --- Fast Direct Expansion / I2S Output / Fan PWM (J6: I2S2_5V pin 3) ---
+#define PIN_I2S_DOUT        38     // Shared pin 3 on J6 (also FAN_PWM / 1-Wire / WS2812)
+#define PIN_FAN_PWM         38
 
-// --- I2S MEMS Microphone (J4: DATA1) ---
-#define PIN_I2S_BCLK        1
-#define PIN_I2S_WS          2
-#define PIN_I2S_DIN         3
+// --- I2S MEMS Microphone & Shared I2S Clocks (J4: I2S1_3V3 & J6: I2S2_5V) ---
+#define PIN_I2S_BCLK        1      // Shared pin 5 on J4 and J6
+#define PIN_I2S_WS          2      // Shared pin 4 on J4 and J6
+#define PIN_I2S_DIN         3      // J4 pin 3
 
-// --- HLK-LD2410B Radar UART (J5: DATA2) ---
+// --- HLK-LD2410B Radar UART (J5: UART) ---
 #define PIN_LD2410_TX       43     // ESP32 TX -> Radar RX (pin 3)
 #define PIN_LD2410_RX       44     // ESP32 RX <- Radar TX (pin 2)
 
@@ -279,7 +281,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 #define PCF_PIN_LCD_SDA     2      // P2
 #define PCF_PIN_LCD_RST     3      // P3
 #define PCF_PIN_TP_RST      4      // P4
-#define PCF_PIN_DATA2_IO    5      // P5 (J5 DATA2 pin 1, e.g. HLK-LD2410B OUT)
+#define PCF_PIN_UART_IO     5      // P5 (J5 UART pin 1, e.g. HLK-LD2410B OUT)
 #define PCF_PIN_LED_STAT    6      // P6 (Status debug LED D5, active LOW: 0 = ON, 1 = OFF)
 #define PCF_PIN_LED_ERR     7      // P7 (Error/Aux debug LED D6, active LOW: 0 = ON, 1 = OFF)
 ```
