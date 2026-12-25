@@ -29,13 +29,14 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | `U4` | Root | `LM75A` | `SOIC-8_3.9x4.9mm_P1.27mm` | Onboard I²C digital temperature sensor (`0x48`, `A0=A1=A2=GND`) |
 | `U5` | `MT9284` | `MT9284-28J` | `SOT-23-6` | 1.2 MHz constant-current boost WLED driver (`31.5 mA` @ `~15 V`, built-in `28 V` OVP, `104 mV` FB, direct PWM) |
 | `U6` | `TLV62569` | `TLV62569DBVR` | `SOT-23-5` | `3.32 V`, `2 A`, `1.5 MHz` synchronous buck converter (`+5V → +3V3`, pin-compatible w/ `SY8088` / `MT3410L`) |
+| `U7` | Root | `DRV2605LDGS` | `TSSOP-10_3x3mm_P0.5mm` | I²C haptic driver for LRA/ERM motors (`0x5A`, `EN` tied to `+3V3`, `IN/TRIG` tied to `GND`) |
 | `Q1` | Root | `IRLML6401` | `SOT-23` | Low-loss P-MOSFET power switchover for `PWR_5V` (~23 mV drop @ 0.5 A, blocks back-feed when `USB_VBUS` is present) |
 | `D1` | Root | `SS24` | `D_SMA` | `USB-C` `VBUS` isolation Schottky diode (prevents `+5V` back-feed into PC USB port) |
 | `D2` | `MT9284` | `SS14` | `D_SMA` | Boost rectifier Schottky diode (`40 V` `1 A`, safe margin above `28 V` OVP) |
-| `D3` | Root | `LED_5V` | `LED_0603_1608Metric` | Power `+5V` debug LED (Red/Blue, `~1.3 mA` via `R14`) |
-| `D4` | `TLV62569` | `LED_3V3` | `LED_0603_1608Metric` | Power `+3V3` buck output debug LED (Green, `~1.2 mA` via `R15`, before `JP7`) |
-| `D5` | Root | `LED_STAT` | `LED_0603_1608Metric` | Status debug LED on `PCF8574T P6` (Yellow/White, active `LOW`, `~1.2 mA` via `R16`) |
-| `D6` | Root | `LED_ERR` | `LED_0603_1608Metric` | Error/Aux debug LED on `PCF8574T P7` (Red/Orange, active `LOW`, `~1.2 mA` via `R17`) |
+| `D3` | Root | `LED_5V` | `LED_0805_2012Metric` | Power `+5V` debug LED (Red/Blue, `~1.3 mA` via `R14`) |
+| `D4` | `TLV62569` | `LED_3V3` | `LED_0805_2012Metric` | Power `+3V3` buck output debug LED (Green, `~1.2 mA` via `R15`, before `JP7`) |
+| `D5` | Root | `LED_STAT` | `LED_0805_2012Metric` | Status debug LED on `PCF8574T P6` (Yellow/White, active `LOW`, `~1.2 mA` via `R16`) |
+| `D6` | Root | `LED_ERR` | `LED_0805_2012Metric` | Error/Aux debug LED on `PCF8574T P7` (Red/Orange, active `LOW`, `~1.2 mA` via `R17`) |
 
 ### Inductors
 
@@ -86,6 +87,8 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | `C23`, `C24` | `TLV62569` | `22 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+3V3` output bulk & HF bypass capacitors |
 | `C25`, `C26` | `TLV62569` | `10 µF` (`0805`), `100 nF` (`0603`) | `0805` + `0603` | `TLV62569` (`U6`) `+5V` input bulk & HF bypass capacitors |
 | `C27` | Root | `100 nF` | `0603` | `+5V` HF decoupling on `J6` (`I2S2_5V`) |
+| `C28`, `C29` | Root | `1 µF`, `100 nF` | `0603` + `0603` | `U7` (`DRV2605L`) `+3V3` supply decoupling (`C29` placed close to `VDD`) |
+| `C30` | Root | `1 µF` | `0603` | `U7` (`DRV2605L`) `REG` internal regulator output capacitor (placed close to pin 1) |
 
 ---
 
@@ -94,13 +97,14 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | Ref | Schematic Label | Connector Type / Footprint | Pinout | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **`J1`** | `ER-TFT040-3` | `FPC-40 0.5mm Horizontal` (`Hirose_FH12-40S-0.5SH_1x40-1MP`) | Reversed ER-TFT040-3 40-pin FPC (`40..1` for bottom-contact cable folded to PCB back: `J1` pin 40 = Display pin 1, `J1` pin 1 = Display pin 40) | Display panel (`ST7701S` RGB565 + `GT911` touch + backlight) |
-| **`J2`** | `PWR_5V` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or external UPS board, low-loss ~23 mV drop) |
+| **`J2`** | `PWR_5V` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: +5V_EXT` *(via `Q1 IRLML6401`)*<br>`2: GND` | Primary `5 V` DC power input (from PSU or [`NosVolt`](#4-nosvolt-ups-board) UPS board, low-loss ~23 mV drop) |
 | **`J3`** | `BTN_BOOT` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: BOOT_IO0` *(via `R3 220Ω` to `ESP32 IO0`)*<br>`2: GND` | External enclosure user button (active `LOW`; hold at power-up/reset for `USB Download Boot`) |
 | **`J4`** | `I2S1_3V3` *(INMP441)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +3V3`<br>`2: GND`<br>`3: GPIO3` *(I2S_DIN)*<br>`4: GPIO2` *(I2S_WS)*<br>`5: GPIO1` *(I2S_BCLK)* | `3.3 V` I²S input / 3× ESP32 GPIO (e.g., `INMP441` / `ICS-43434` MEMS microphone, or rotary encoder) |
 | **`J5`** | `UART` *(HLK-LD2410B)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: EXP_P5` (`PCF8574T P5`)<br>`2: RX` (`IO44` ← Radar TX)<br>`3: TX` (`IO43` → Radar RX)<br>`4: GND`<br>`5: +5V` | `5 V` UART + `PCF8574T` I/O (e.g., `HLK-LD2410B` mmWave radar, RS485/Modbus, or UART sensors) |
 | **`J6`** | `I2S2_5V` *(MAX98357A / PWM)* | **JST 1.25mm (PicoBlade) 5-pin SMD Horizontal** (`53261-0571`) | `1: +5V`<br>`2: GND`<br>`3: GPIO38` *(I2S_DOUT / PWM)*<br>`4: GPIO2` *(I2S_WS, shared w/ `J4`)*<br>`5: GPIO1` *(I2S_BCLK, shared w/ `J4`)* | `5 V` I²S output (`MAX98357A` speaker amp, full-duplex `I2S0` w/ `J4`), hardware PWM fan (+ optional `TACH`), `WS2812`, or `1-Wire` |
-| **`J7`, `J9`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Horizontal** (`53261-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & external UPS board (`BQ76952`, `SC8886`, `SC8815`) |
+| **`J7`, `J9`** | `I2C_EXT` | **JST 1.25mm (PicoBlade) 4-pin SMD Horizontal** (`53261-0471`) ×2 | `1: GND`<br>`2: +3V3`<br>`3: I2C_SDA` (`IO16`)<br>`4: I2C_SCL` (`IO15`) | Dual external I²C ports: sensors (`SHT31`, etc.) & [`NosVolt`](#4-nosvolt-ups-board) UPS board |
 | **`J8`** | `USB-C` | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | USB 2.0 Type-C (`VBUS → D1 → +5V`, `D-`, `D+`, `CC1/CC2`) | Firmware flashing & debugging via native USB-JTAG/CDC + dev power |
+| **`J10`** | `HAPTIC` | **JST 1.25mm (PicoBlade) 2-pin SMD Horizontal** (`53261-0271`) | `1: HAPT+` (`U7 OUT+`)<br>`2: HAPT-` (`U7 OUT-`) | External haptic motor (LRA or ERM), driven by `DRV2605L`; do not connect either pin to `GND` |
 | **`JP1`** | `RST` | `SolderJumper-2` (`Open`) | `1: GND`, `2: ESP_EN` | Tweezer service pads — hardware reset for `ESP32-S3` |
 | **`JP2`** | `BOOT` | `SolderJumper-2` (`Open`) | `1: GND`, `2: BOOT_IO0` (`IO0`) | Tweezer service pads — forces `USB Download Boot` mode at power-up |
 | **`JP3`** | `CC_OUT+` (`MT9284`) | `SolderJumper-2` (`Open`) | `1: CC_OUT+` (driver), `2: CC_OUT+` (load) | Isolates `MT9284` positive output from load (`J1`) |
@@ -161,8 +165,8 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | `IO12` | `DB6` | RGB565 **`G0`** (Green LSB, `J1` pin 19) | `data_gpio_nums[5]` |
 | `IO13` | `DB5` | RGB565 **`B4`** (Blue MSB, `J1` pin 20) | `data_gpio_nums[4]` |
 | `IO14` | `DB4` | RGB565 **`B3`** (`J1` pin 21) | `data_gpio_nums[3]` |
-| `IO15` | `I2C_SCL` | System `I2C` SCL (`2.2k` pull-up `R6`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J7`, `J9` |
-| `IO16` | `I2C_SDA` | System `I2C` SDA (`2.2k` pull-up `R4`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `J7`, `J9` |
+| `IO15` | `I2C_SCL` | System `I2C` SCL (`2.2k` pull-up `R6`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `DRV2605L`, `J7`, `J9` |
+| `IO16` | `I2C_SDA` | System `I2C` SDA (`2.2k` pull-up `R4`) | `VEML7700`, `LM75A`, `PCF8574T`, `GT911`, `DRV2605L`, `J7`, `J9` |
 | `IO17` | `DB14` | RGB565 **`R1`** (`J1` pin 11) | `data_gpio_nums[12]` |
 | `IO18` | `DB13` | RGB565 **`R0`** (Red LSB, `J1` pin 12) | `data_gpio_nums[11]` |
 | `IO19` | `USB_D-` | `J8` USB-C `D-` | Native USB Serial/JTAG |
@@ -192,8 +196,9 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | **`0x10`** | `VEML7700` (`U3`) | Ambient light sensor for automatic backlight control |
 | **`0x20`** | `PCF8574T` (`U2`) | 8-bit I²C GPIO expander (`A0 = A1 = A2 = GND`, `~INT` NC) |
 | **`0x48`** | `LM75A` (`U4`) | Onboard PCB temperature sensor (`A0 = A1 = A2 = GND`, `O.S.` NC) |
+| **`0x5A`** | `DRV2605L` (`U7`) | Haptic motor driver (`J10`); fixed address, so do not attach another `DRV2605L` to `J7`/`J9` |
 | **`0x5D`** *(or `0x14`)* | `GT911` (`J1`) | Capacitive touch controller on `ER-TFT040-3` (`INT = IO4`, `RST = PCF8574T P4`) |
-| *External* | `J7`, `J9` (`I2C_EXT`) | External sensors (`SHT31 = 0x44`) & future UPS board (`BQ76952 = 0x08`, `SC8886 = 0x6B`, `SC8815 = 0x74`) |
+| *External* | `J7`, `J9` (`I2C_EXT`) | External sensors (`SHT31 = 0x44`) & `NosVolt` UPS board ([addresses](#42-nosvolt-ic-devices)) |
 
 ---
 
@@ -226,6 +231,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 #define I2C_ADDR_VEML7700   0x10
 #define I2C_ADDR_PCF8574    0x20   // A0 = A1 = A2 = GND
 #define I2C_ADDR_LM75A      0x48   // A0 = A1 = A2 = GND
+#define I2C_ADDR_DRV2605L   0x5A   // Haptic motor driver (fixed address)
 #define I2C_ADDR_GT911      0x5D   // or 0x14 depending on PIN_TP_INT state during TP_RST release
 
 // --- Touch Interrupt & Backlight Enable ---
@@ -285,3 +291,54 @@ Display Documentation & Assets (`ER-TFT040-3`):
 #define PCF_PIN_LED_STAT    6      // P6 (Status debug LED D5, active LOW: 0 = ON, 1 = OFF)
 #define PCF_PIN_LED_ERR     7      // P7 (Error/Aux debug LED D6, active LOW: 0 = ON, 1 = OFF)
 ```
+
+---
+
+## 4. NosVolt UPS Board
+
+[`NosVolt`](https://github.com/hulakov/NosVolt) is a separate UPS and power board with no microcontroller of its own. NosHub powers from it and acts as its I²C controller: it shows the UPS state and sets charging, outputs and limits.
+
+> **Status:** NosVolt 2.x is at the design stage. The hardware has not been built or tested, so check the NosVolt documentation before wiring.
+
+| Parameter | Planned value |
+| :--- | :--- |
+| **Inputs** | `USB-C` PD (up to `20 V`, `100 W`) and DC (up to `20 V`, **not** `24 V`) |
+| **Battery** | 2S–4S Li-ion or LiFePO4, with an external BMS |
+| **Outputs** | 2 × `12 V` (`4 A` total), `USB-C` `45 W` (PD 3.0 / PPS, QC) |
+| **Controller supply** | `5 V`, `1 A`, always on; this is what powers NosHub |
+
+### 4.1. Wiring
+
+| Cable | NosVolt | NosHub | Wires |
+| :--- | :--- | :--- | :--- |
+| Power | Controller supply, 2-pin | `J2` (`PWR_5V`) | `+5V`, `GND` |
+| Data | I²C, 4-pin | `J7` or `J9` (`I2C_EXT`) | `GND`, `SDA` (`IO16`), `SCL` (`IO15`); NosVolt does not use `3V3` |
+| Interrupt *(optional)* | Interrupt, 2-pin | `J4` (`I2S1_3V3`) | `INT` → pin 3 (`GPIO3`), `GND` → pin 2; leave pins 1, 4 and 5 unconnected |
+
+- `GPIO3` can wake the `ESP32-S3` from deep sleep. While it is used for `INT`, `J4` cannot be used for a microphone. Without the interrupt cable, poll NosVolt over I²C.
+- NosHub already has `2.2 kΩ` pull-ups (`R4`, `R6`), so leave the optional pull-ups on NosVolt unpopulated.
+- Keep the bus at `100 kHz`, the limit of `PCF8574T`.
+
+### 4.2. NosVolt I²C Devices
+
+None of these addresses conflict with the NosHub devices in [section 3.2](#32-ic-bus-devices-sda--io16-scl--io15-100-khz). Do not use them for other sensors on `J7`/`J9`.
+
+| 7-bit Address | Device | Function |
+| :---: | :--- | :--- |
+| **`0x21`** | `PCF8574T` | `12 V` channel switches, sleep mode, interrupt sources |
+| **`0x22`** / **`0x23`** | `CH224A` | USB-C input: PD protocol, adapter limits, requested voltage |
+| **`0x3C`** | `SW2303` | USB-C output: protocol, requested voltage, power limit |
+| **`0x40`** | `INA3221` | Voltage and current of both `12 V` channels and the controller supply |
+| **`0x49`**, **`0x4A`** | `LM75A` ×2 | Temperature near the charger and near the converters |
+| **`0x6B`** | `SC8886` | Battery charger and power path: input, battery and `VSYS` readings, charge settings |
+| **`0x74`** | `TPS55288` | USB-C output converter |
+| **`0x75`** | `TPS55288` | `12 V` output converter |
+
+### 4.3. Firmware Responsibilities
+
+- **Battery switchover** and the `5 V` controller supply work without firmware. Charging and overheat shutdown do not.
+- **Charging** starts only after the firmware sets the charge current. The charger's `175 s` watchdog stops charging if the firmware stops responding.
+- **LiFePO4:** set the lower charge voltage *before* enabling charging (2S `7.3 V`, 3S `10.95 V`, 4S `14.6 V`). The charger defaults to Li-ion voltages.
+- **Outputs** stay off after a complete power loss until the firmware sets up both `TPS55288` converters. They keep running through a NosHub restart.
+- **USB-C output:** read the requested voltage from `SW2303` and set it on the `TPS55288` at `0x74`. `SW2303` does not raise an interrupt for a new request, so poll it.
+- **Sleep mode** (`PCF8574T` `P4` high) takes both `TPS55288` off the bus and resets them. Configure them again after waking.
