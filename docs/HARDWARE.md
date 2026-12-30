@@ -303,7 +303,7 @@ Display Documentation & Assets (`ER-TFT040-3`):
 | Parameter | Planned value |
 | :--- | :--- |
 | **Inputs** | `USB-C` PD (up to `20 V`, `100 W`) and DC (up to `20 V`, **not** `24 V`) |
-| **Battery** | 2S–4S Li-ion or LiFePO4, with an external BMS |
+| **Battery** | 3S or 4S Li-ion or LiFePO4, with an external BMS |
 | **Outputs** | 2 × `12 V` (`4 A` total), `USB-C` `45 W` (PD 3.0 / PPS, QC) |
 | **Controller supply** | `5 V`, `1 A`, always on; this is what powers NosHub |
 
@@ -325,7 +325,7 @@ None of these addresses conflict with the NosHub devices in [section 3.2](#32-ic
 
 | 7-bit Address | Device | Function |
 | :---: | :--- | :--- |
-| **`0x21`** | `PCF8574T` | `12 V` channel switches, sleep mode, interrupt sources |
+| **`0x21`** | `PCF8574T` | `12 V` channel switches, interrupt sources |
 | **`0x22`** / **`0x23`** | `CH224A` | USB-C input: PD protocol, adapter limits, requested voltage |
 | **`0x3C`** | `SW2303` | USB-C output: protocol, requested voltage, power limit |
 | **`0x40`** | `INA3221` | Voltage and current of both `12 V` channels and the controller supply |
@@ -338,7 +338,6 @@ None of these addresses conflict with the NosHub devices in [section 3.2](#32-ic
 
 - **Battery switchover** and the `5 V` controller supply work without firmware. Charging and overheat shutdown do not.
 - **Charging** starts only after the firmware sets the charge current. The charger's `175 s` watchdog stops charging if the firmware stops responding.
-- **LiFePO4:** set the lower charge voltage *before* enabling charging (2S `7.3 V`, 3S `10.95 V`, 4S `14.6 V`). The charger defaults to Li-ion voltages.
+- **LiFePO4:** set the lower charge voltage *before* enabling charging (3S `10.95 V`, 4S `14.6 V`). The charger defaults to Li-ion voltages.
 - **Outputs** stay off after a complete power loss until the firmware sets up both `TPS55288` converters. They keep running through a NosHub restart.
 - **USB-C output:** read the requested voltage from `SW2303` and set it on the `TPS55288` at `0x74`. `SW2303` does not raise an interrupt for a new request, so poll it.
-- **Sleep mode** (`PCF8574T` `P4` high) takes both `TPS55288` off the bus and resets them. Configure them again after waking.
